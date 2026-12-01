@@ -1,318 +1,583 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BOOMaLA | Your Digital Presence Is Costing You Patients</title>
-  <meta name="description" content="BOOMaLA helps doctors, dentists, and healthcare practices fix their online presence and get more patients. Starting at $500.">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <div class="cursor"></div>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}#boomfx{position:fixed;inset:0;z-index:45;pointer-events:none;overflow:hidden}
+#boomfx canvas{position:absolute;inset:0;width:100%;height:100%}
+#boomfx i{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;opacity:0}
+#boomfx .flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#fff 0,#ffd27a 18%,#ff5e5b 40%,rgba(255,94,91,0) 70%);opacity:0}
+#boomfx .core{background:radial-gradient(circle,#fff,#ffd27a 40%,#ff5e5b 70%,transparent 72%)}
+#boomfx .ring{border:6px solid #ffd27a;box-shadow:0 0 40px #ff5e5b}
+#boomfx.go .flash{animation:flash .45s ease-out forwards}
+#boomfx.go .core{animation:core 1s cubic-bezier(.1,.8,.3,1) forwards}
+#boomfx.go .ring{animation:ring .6s cubic-bezier(.1,.8,.3,1) forwards}
+#boomfx.go .ring.r2{animation-delay:.12s}
+@keyframes flash{0%{opacity:1}100%{opacity:0}}
+@keyframes core{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(30)}}
+@keyframes ring{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(60)}}
+body.shake{animation:shake .45s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{0%{transform:translate(0,0)}15%{transform:translate(-8px,4px)}35%{transform:translate(7px,-4px)}55%{transform:translate(-4px,2px)}75%{transform:translate(2px,-1px)}100%{transform:none}}
+</style>
+<link rel="icon" href="favicon.svg"><meta name="description" content="BOOMaLA — creative direction, branding and video by Jersey Jon."><title>BOOMaLA</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Manrope:wght@400;500;700&display=swap">
+<style>
+/* Layout: three acts, all full-bleed. 1) Gate: black screen, press play. 2) Reel: full-screen player runs the playlist with lower-thirds. 3) Site: stacked full-viewport video panels (services, work, Jersey Jon, contact). Single dark cinema look; colors from the Jersey Jon hat mark. */
+:root{
+  color-scheme:dark;
+  --black:#0b0c0e;
+  --slate:#1c1f24;
+  --felt:#304040;
+  --sun:#ccae6e;
+  --tan:#aa8b76;
+  --coral:#ff5e5b;
+  --cream:#f3ebe0;
+  --dim:#a39a90;
+  --display:"Big Shoulders Display","Impact","Arial Narrow",sans-serif;
+  --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--black);color:var(--cream);font-family:var(--body);font-size:17px;line-height:1.55;overflow-x:hidden}
+h1,h2,h3{font-family:var(--display);margin:0;text-transform:uppercase;text-wrap:balance}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.gut{padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.wordmark{font-family:var(--display);font-weight:900;letter-spacing:.04em;line-height:.85}
+.wordmark i{font-style:normal;color:var(--coral);text-transform:lowercase}
 
-  <nav>
-    <a href="index.html"><img src="logo.png" alt="BOOMaLA" class="logo"></a>
-    <ul class="nav-links">
-      <li><a href="work.html">BOOMs</a></li>
-      <li><a href="services.html">Plans</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="faq.html">FAQ</a></li>
-      <li><a href="contact.html">Connect</a></li>
-    </ul>
-    <a href="#contact" class="nav-cta">GET YOUR AUDIT</a>
-    <button class="mobile-menu-btn" aria-label="Menu">
-      <span></span><span></span><span></span>
+/* Shared full-bleed media */
+.media{position:absolute;inset:0;overflow:hidden;background:var(--slate)}
+.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+.media video.on{opacity:1}
+.media video.vert{object-fit:contain}
+.fallback{position:absolute;inset:-8%;animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.12) translate3d(-2%,-3%,0)}}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,12,14,.55) 0%,rgba(11,12,14,.1) 35%,rgba(11,12,14,.25) 60%,rgba(11,12,14,.88) 100%)}
+
+/* Project color grades (show until the real clip loads) */
+.g-jj{background:radial-gradient(circle at 82% 22%,rgba(204,174,110,.22) 0 7%,transparent 7.5%),linear-gradient(160deg,#304040,#1c1f24 70%)}
+.g-siemens{background:linear-gradient(140deg,#0b2f33,#009999 55%,#a8e0dc)}
+.navhat{width:28px;height:28px;border-radius:50%;opacity:.75;vertical-align:middle;margin-right:10px}
+.g-maybelline{background:radial-gradient(circle at 70% 30%,#ff5e5b,#7a2232 55%,#2a1218)}
+.g-jaguar{background:linear-gradient(115deg,#0d1517,#304040 55%,#9aa3a1)}
+.g-degree{background:linear-gradient(160deg,#1e3a5f,#4f86b8 60%,#dce8f0)}
+.g-uneeda{background:radial-gradient(circle at 30% 70%,#ccae6e,#8a6a3a 50%,#2b2218)}
+.g-eze{background:linear-gradient(135deg,#27282d,#5b4b7a 60%,#ff5e5b)}
+.g-l3{background:radial-gradient(circle at 50% 120%,#d9822b,#4a2412 55%,#140b07)}
+.g-steph{background:linear-gradient(200deg,#b3121b,#5a0d14 50%,#1c1f24)}
+
+/* ACT 1: Gate */
+#gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;text-align:center;background:var(--black);transition:opacity .9s}
+#gate.out{opacity:0;pointer-events:none}
+.gate-inner{position:relative;z-index:2;display:grid;justify-items:center;gap:26px;padding-block:40px}
+.gate-inner .wordmark{font-size:clamp(72px,15vw,200px)}
+.gate-sub{font-family:var(--display);font-weight:700;font-size:clamp(16px,2vw,22px);letter-spacing:.34em;text-transform:uppercase;color:var(--tan)}
+.playbtn{width:120px;height:120px;border-radius:50%;border:2px solid var(--cream);background:rgba(243,235,224,.06);display:grid;place-items:center;transition:transform .25s,background .25s}
+.playbtn:hover{transform:scale(1.06);background:var(--coral);border-color:var(--coral)}
+.playbtn svg{width:38px;height:38px;margin-left:6px}
+.press{font-size:12px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--dim)}
+.skip-link{background:none;border:0;font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);text-decoration:underline;text-underline-offset:4px}
+.hatmark{position:absolute;z-index:2;left:50%;bottom:max(28px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:54px;height:54px;border-radius:50%;opacity:.9}
+
+/* ACT 2: Reel */
+#reel{position:fixed;inset:0;z-index:40;background:var(--black);opacity:0;pointer-events:none;transition:opacity .8s}
+#reel.live{opacity:1;pointer-events:auto}
+#reel.out{opacity:0;pointer-events:none}
+#reel .card-title{position:absolute;inset:0;display:grid;place-items:center;z-index:2;text-align:center}
+#reel .card-title b{font-family:var(--display);font-weight:900;font-size:clamp(70px,14vw,210px);line-height:.85;text-transform:uppercase;opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
+#reel .card-title.show b{opacity:1;transform:none}
+.lower{position:absolute;z-index:3;left:max(24px,env(safe-area-inset-left,0px));bottom:max(36px,calc(env(safe-area-inset-bottom,0px) + 24px));display:grid;gap:4px}
+.lower .role{font-size:12px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--sun)}
+.lower .name{font-family:var(--display);font-weight:900;font-size:clamp(30px,4vw,48px);text-transform:uppercase;line-height:1}
+.reel-ctrl{position:absolute;z-index:3;right:max(24px,env(safe-area-inset-right,0px));bottom:max(36px,calc(env(safe-area-inset-bottom,0px) + 24px));display:flex;gap:10px}
+.reel-ctrl button,.navbtn{background:rgba(11,12,14,.55);border:1px solid rgba(243,235,224,.35);padding:11px 16px;border-radius:2px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.reel-ctrl button:hover{background:var(--cream);color:var(--black)}
+.progress{position:absolute;z-index:3;left:0;right:0;top:env(safe-area-inset-top,0px);display:flex;gap:4px;padding:14px max(24px,env(safe-area-inset-right,0px)) 0 max(24px,env(safe-area-inset-left,0px))}
+.progress span{flex:1;height:3px;background:rgba(243,235,224,.22);overflow:hidden}
+.progress span i{display:block;height:100%;width:0;background:var(--cream)}
+.progress span.done i{width:100%}
+
+/* ACT 3: Site */
+#site{opacity:0;transition:opacity 1s}
+#site.live{opacity:1}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--black)}
+.topnav{position:fixed;z-index:30;left:0;right:0;top:env(safe-area-inset-top,0px);display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:16px;background:linear-gradient(rgba(11,12,14,.7),transparent)}
+.topnav .wordmark{font-size:30px;text-decoration:none}
+.topnav nav{display:flex;gap:22px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.topnav nav a{text-decoration:none;opacity:.8}
+.topnav nav a:hover{opacity:1;color:var(--sun)}
+.menubtn{display:none}
+
+.panel{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.panel .content{position:relative;z-index:2;width:100%;padding-block:120px 64px}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--sun);margin-bottom:12px}
+.panel h2{font-weight:900;font-size:clamp(64px,12vw,170px);line-height:.84}
+.panel p{max-width:34em;margin:18px 0 0;color:#ddd3c6;font-size:18px}
+.row{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;justify-content:space-between}
+.watch{background:var(--cream);color:var(--black);border:0;padding:14px 22px;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;border-radius:2px;display:inline-flex;gap:10px;align-items:center}
+.watch:hover{background:var(--coral);color:var(--cream)}
+.watch svg{width:12px;height:12px}
+
+/* Services: full-width strip over video */
+.services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(243,235,224,.25);margin-top:44px}
+.services.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.shot{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s}
+.shot.on{opacity:1}
+.shot{filter:brightness(.5) saturate(.9)}
+.topnav nav a{white-space:nowrap}
+.svc{padding:22px 22px 6px 0;border-right:1px solid rgba(243,235,224,.18)}
+.svc:last-child{border-right:0}
+.svc + .svc{padding-left:22px}
+.svc h3{font-weight:900;font-size:28px;line-height:1;margin-bottom:8px}
+.svc p{font-size:15px;margin:0;color:#cfc5b8}
+
+/* Section header between work panels */
+.act{padding-block:90px 40px;background:var(--black);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+.act h2{font-weight:900;font-size:clamp(48px,8vw,110px);line-height:.85}
+.act p{margin:0;color:var(--dim);max-width:26em}
+
+@media (max-width:1180px){
+  .topnav nav{display:none}
+  .menubtn{display:inline-block}
+  #replay{display:none}
+  .topnav nav.open{display:flex;flex-direction:column;gap:22px;position:fixed;inset:0;z-index:-1;padding:calc(env(safe-area-inset-top,0px) + 96px) max(24px,env(safe-area-inset-left,0px)) 40px;background:var(--black);overflow-y:auto;font-family:var(--display);font-size:clamp(30px,9vw,40px);font-weight:900;letter-spacing:.02em}
+  .topnav nav.open a{opacity:1}
+}
+/* Writers' Room */
+.room{background:var(--slate);padding-block:110px 90px}
+.room-head h2{font-weight:900;font-size:clamp(48px,8vw,110px);line-height:.85;margin-bottom:14px}
+.room-head p{color:var(--dim);max-width:34em;margin:0}
+.slate{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:1px;background:rgba(243,235,224,.14);border:1px solid rgba(243,235,224,.14)}
+.slate li{background:var(--black);padding:28px 26px 30px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.slate .fmt{font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--sun)}
+.slate h3{font-weight:900;font-size:clamp(30px,3vw,40px);line-height:.95}
+.slate p{margin:0;color:#cfc5b8;font-size:15.5px}
+.pitch{margin-top:48px;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between;border-top:1px solid rgba(243,235,224,.2);padding-top:36px}
+.pitch h3{font-weight:900;font-size:clamp(30px,4vw,52px);line-height:.95;max-width:16em;margin:6px 0 12px}
+.pitch p{margin:0;color:#cfc5b8;max-width:38em}
+.pitch .watch{text-decoration:none}
+
+/* Contact */
+.contact{background:var(--coral);color:var(--black)}
+.contact .shade{display:none}
+.contact h2{color:var(--black)}
+.contact p{color:var(--black)}
+.contact .kicker{color:var(--black);opacity:.7}
+.addr{font-family:var(--display);font-weight:900;font-size:clamp(30px,4vw,52px);line-height:1.05;margin-top:24px;user-select:all}
+.copy{margin-top:18px;background:var(--black);color:var(--cream);border:0;padding:14px 20px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;border-radius:2px}
+footer{background:var(--black);color:var(--dim);font-size:14px;padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+
+/* Lightbox player for "Watch" */
+#lightbox{position:fixed;inset:0;z-index:60;background:var(--black);display:grid;place-items:center}
+#lightbox video{width:100%;height:100%;object-fit:contain;background:var(--black)}
+#lightbox .close{position:absolute;top:max(18px,calc(env(safe-area-inset-top,0px) + 12px));right:max(18px,env(safe-area-inset-right,0px));z-index:2}
+#lightbox .missing{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--dim)}
+#lightbox .missing b{display:block;font-family:var(--display);font-size:clamp(48px,8vw,100px);color:var(--cream);text-transform:uppercase;line-height:.9;margin-bottom:12px}
+
+@media (max-width:820px){
+  .topnav nav{display:none}
+  .menubtn{display:inline-block}
+  #replay{display:none}
+  .topnav nav.open{display:flex;flex-direction:column;gap:22px;position:fixed;inset:0;z-index:-1;padding:calc(env(safe-area-inset-top,0px) + 96px) max(24px,env(safe-area-inset-left,0px)) 40px;background:var(--black);overflow-y:auto;font-family:var(--display);font-size:clamp(30px,9vw,40px);font-weight:900;letter-spacing:.02em}
+  .topnav nav.open a{opacity:1}
+  .services,.services.five{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .svc{border-right:0;border-bottom:1px solid rgba(243,235,224,.18);padding:18px 12px 14px 0!important}
+  .svc:nth-child(2n){padding-left:12px!important}
+  .reel-ctrl{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 34px)}
+}
+@media (prefers-reduced-motion:reduce){.fallback{animation:none}*{transition-duration:.01s!important}}
+</style>
+
+<div id="boomfx" aria-hidden="true"><canvas id="boomcv"></canvas><div class="flash"></div><i class="ring"></i></div>
+
+<!-- ACT 1: GATE -->
+<section id="gate" aria-label="Enter">
+  <div class="media" style="background:var(--black)"><div class="grain"></div></div>
+  <div class="gate-inner gut">
+    <div class="gate-sub">Jersey Jon presents</div>
+    <div class="wordmark">BOOM<i>a</i>LA</div>
+    <button class="playbtn" id="enter" type="button" aria-label="Play the reel">
+      <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1v8l7-4z" fill="currentColor"/></svg>
     </button>
-  </nav>
-
-  <!-- Hero -->
-  <section class="hero">
-    <div class="hero-bg">
-      <div class="hero-gradient"></div>
-      <div class="hero-grid"></div>
-    </div>
-    <div class="hero-content">
-      <span class="hero-tag animate-in">For Doctors, Dentists & Healthcare Practices</span>
-      <h1 class="hero-title">
-        <span class="line-one"><span class="line-text">Your Online Presence Is</span></span>
-        <span class="line-two"><span class="line-text">Losing You Patients.</span></span>
-      </h1>
-      <p class="animate-in delay-3">65% of patients Google you before they call. Most practices have no idea what those patients actually see. We find the gaps, fix what's broken, and get you more patients — starting at $500.</p>
-      <div class="hero-btns animate-in delay-4">
-        <a href="#contact" class="btn-primary">
-          GET YOUR $500 AUDIT
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-        </a>
-        <a href="#services" class="btn-secondary">VIEW SERVICES</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Stats Bar -->
-  <div class="stats-bar">
-    <div class="stats-inner">
-      <div class="stat"><span class="stat-number">20+</span><span class="stat-label">Years in Advertising & UX</span></div>
-      <div class="stat"><span class="stat-number">$500</span><span class="stat-label">Starting Investment</span></div>
-      <div class="stat"><span class="stat-number">48</span><span class="stat-label">Hour Turnaround</span></div>
-      <div class="stat"><span class="stat-number">100%</span><span class="stat-label">Actionable Recommendations</span></div>
-    </div>
+    <div class="press">Press play · sound on</div>
+    <button class="skip-link" id="skipGate" type="button">Skip to site</button>
   </div>
+</section>
 
-  <!-- Work Preview - Healthcare Case Studies -->
-  <section id="work">
-    <span class="section-tag">Our Work</span>
-    <h2 class="section-title">Healthcare Brands <span>We've Built</span></h2>
-    
-    <div class="work-grid">
-      <a href="case-study-dr-slava.html" class="case-card reveal">
-        <div class="case-card-image">
-          <img src="https://images.squarespace-cdn.com/content/v1/609e0d9c9be85e40d4f18af3/3ce4124f-fc55-4248-b60d-a31bc2acefe7/DEMYSTIFYING+CHRONIC+PAIN-2.png" alt="Dr. Slava Shut">
-          <span class="case-card-category">Digital Strategy</span>
-        </div>
-        <div class="case-card-content">
-          <h3>Dr. Slava Shut</h3>
-          <p>How we helped a healthcare provider build a personal brand and patient pipeline through digital strategy, coaching program design, and podcast launch.</p>
-          <div class="case-card-tags">
-            <span class="case-card-tag">Personal Brand</span>
-            <span class="case-card-tag">Patient Pipeline</span>
-            <span class="case-card-tag">Podcast</span>
-          </div>
-          <span class="case-card-link">View Project →</span>
-        </div>
-      </a>
+<!-- ACT 2: REEL -->
+<section id="reel" aria-label="Showreel">
+  <div class="media" id="reelMedia"><div class="fallback" id="reelFallback"></div><video id="reelVideo" playsinline></video><div class="grain"></div><div class="shade"></div></div>
+  <div class="card-title" id="reelCard"><b id="reelCardText"></b></div>
+  <div class="progress" id="progress"></div>
+  <div class="lower"><div class="role" id="reelRole"></div><div class="name" id="reelName"></div></div>
+  <div class="reel-ctrl">
+    <button type="button" id="muteBtn">Sound off</button>
+    <button type="button" id="nextBtn">Next</button>
+    <button type="button" id="skipReel">Skip reel</button>
+  </div>
+</section>
 
-      <a href="case-study-mini-mouthz.html" class="case-card reveal">
-        <div class="case-card-image">
-          <img src="https://images.squarespace-cdn.com/content/v1/609e0d9c9be85e40d4f18af3/89d80437-2df6-4659-8963-f23368782a16/Screenshot+2024-01-10+at+12.29.07+PM.png" alt="Mini Mouthz">
-          <span class="case-card-category">Brand Transformation</span>
-        </div>
-        <div class="case-card-content">
-          <h3>Mini Mouthz</h3>
-          <p>How we transformed a therapy practice's online presence from invisible to fully booked. Full brand evolution, website, and marketing collateral.</p>
-          <div class="case-card-tags">
-            <span class="case-card-tag">Logo Design</span>
-            <span class="case-card-tag">Website</span>
-            <span class="case-card-tag">Patient Acquisition</span>
-          </div>
-          <span class="case-card-link">View Project →</span>
-        </div>
-      </a>
-    </div>
+<!-- ACT 3: SITE -->
+<main id="site" hidden>
+  <header class="topnav gut">
+    <a class="wordmark" href="#services"><img class="navhat" src="data:image/jpeg;base64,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" alt="">BOOM<i>a</i>LA</a>
+    <nav id="siteNav">
+      <a href="#services">Services</a>
+      <a href="#brand">Brand Work</a>
+      <a href="#artists">Artists</a>
+      <a href="#builds">Builds</a>
+      <a href="#writers">Writers' Room</a>
+      <a href="#podcast">PULL UP</a>
+      <a href="#jersey">For your business</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="navbtn menubtn" type="button" id="menuBtn" aria-expanded="false" aria-controls="siteNav">Menu</button>
+    <button class="navbtn" type="button" id="replay">Replay reel</button>
+  </header>
 
-    <div style="text-align: center; margin-top: 3rem;">
-      <a href="work.html" class="btn-secondary">SEE ALL PROJECTS</a>
-    </div>
-  </section>
-
-  <!-- Problem Section -->
-  <section id="problem" style="background: var(--boom-dark);">
-    <span class="section-tag">The Problem</span>
-    <h2 class="section-title">What Your Patients <span>Actually See</span></h2>
-    
-    <div class="services-grid">
-      <div class="service-card reveal">
-        <span class="service-price">🐌 SLOW LOAD TIMES</span>
-        <h3>Patients Leave</h3>
-        <p>Your site takes 6+ seconds to load. Google penalizes you. Patients bounce. Your competitor's site loads in 2.</p>
-      </div>
-      <div class="service-card reveal">
-        <span class="service-price">🔍 INVISIBLE ON GOOGLE</span>
-        <h3>They Can't Find You</h3>
-        <p>You're not showing up for "[your specialty] near me." The practice down the street is. They're getting your patients.</p>
-      </div>
-      <div class="service-card reveal">
-        <span class="service-price">📱 BROKEN ON MOBILE</span>
-        <h3>You Don't Exist</h3>
-        <p>73% of patients search from their phone. If your site doesn't work on mobile, you're invisible to most of them.</p>
-      </div>
-      <div class="service-card reveal">
-        <span class="service-price">⭐ REVIEWS HURT YOU</span>
-        <h3>Trust Is Eroding</h3>
-        <p>Unmanaged reviews, inconsistent listings, outdated info. Every gap is a patient choosing someone else.</p>
+  <section class="panel" id="services">
+    <div class="media"><div class="fallback g-jj"></div><video muted loop playsinline data-clip="jj-services"></video><div class="grain"></div><div class="shade"></div></div>
+    <div class="content gut">
+      <div class="kicker">Creative direction · Brand · Producing</div>
+      <h2>I'll make your shit go <span style="color:var(--sun)">BOOM.</span></h2>
+      <p>Twenty years at R/GA, Ogilvy, DDB, Saatchi &amp; Saatchi and JWT. Now I direct, produce and help good people build brands that get noticed.</p>
+      <div class="services five">
+        <div class="svc"><h3>Creative Direction</h3><p>Music videos, brand films and social content.</p></div>
+        <div class="svc"><h3>Producing</h3><p>Shoot planning, crew and on-set direction.</p></div>
+        <div class="svc"><h3>Branding</h3><p>Name, logo, voice and visual system.</p></div>
+        <div class="svc"><h3>Photography</h3><p>Campaign and product shoots, art directed for every channel.</p></div>
+        <div class="svc"><h3>Websites</h3><p>Clean brand sites that work on a phone.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- Services -->
-  <section id="services">
-    <span class="section-tag">Plans</span>
-    <h2 class="section-title">Three Ways To <span>Fix It</span></h2>
-    
-    <div class="services-grid">
-      <div class="service-card featured reveal">
-        <div class="service-badge">Start Here</div>
-        <div class="service-big-price">$500</div>
-        <h3>BOOMprint Audit</h3>
-        <p class="service-desc">See your practice the way your patients do. Full diagnostic with a prioritized action plan.</p>
-        <ul>
-          <li>Full website & UX audit</li>
-          <li>Google Business profile review</li>
-          <li>SEO & search visibility analysis</li>
-          <li>Competitor comparison</li>
-          <li>Review & reputation snapshot</li>
-          <li>Prioritized recommendations report</li>
-          <li>60-minute strategy call</li>
-        </ul>
-        <span class="service-type">48-hour turnaround</span>
-        <div style="margin-top: 1.5rem;">
-          <a href="#contact" class="btn-primary btn-full">
-            GET YOUR BOOMPRINT
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-          </a>
-        </div>
-      </div>
-
-      <div class="service-card reveal">
-        <div class="service-big-price">$1,500</div>
-        <h3>Patient Growth Package</h3>
-        <p class="service-desc">Everything in the BOOMprint, plus we actually fix what's broken.</p>
-        <ul>
-          <li>Everything in BOOMprint</li>
-          <li>Modern, mobile-first website (5–7 pages)</li>
-          <li>On-page SEO optimization</li>
-          <li>Google Business optimization</li>
-          <li>Basic ad strategy blueprint</li>
-          <li>Content foundations & copywriting</li>
-        </ul>
-        <span class="service-type">One-time</span>
-        <div style="margin-top: 1.5rem;">
-          <a href="#contact" class="btn-ghost btn-full">LEARN MORE</a>
-        </div>
-      </div>
-
-      <div class="service-card reveal">
-        <div class="service-big-price">$5,000</div>
-        <h3>Full Brand Launch</h3>
-        <p class="service-desc">Complete brand overhaul. Website, strategy, content, and ongoing management.</p>
-        <ul>
-          <li>Everything in Patient Growth</li>
-          <li>Brand identity & visual system</li>
-          <li>Social media strategy & setup</li>
-          <li>Email marketing foundations</li>
-          <li>Paid ad campaign setup</li>
-          <li>30-day post-launch support</li>
-        </ul>
-        <span class="service-type">One-time</span>
-        <p class="service-note">+ $999/mo ongoing management available</p>
-        <div style="margin-top: 1rem;">
-          <a href="#contact" class="btn-ghost btn-full">LET'S TALK</a>
-        </div>
+  <section class="panel" id="boom">
+    <div class="media"><div class="fallback g-uneeda"></div><div class="grain"></div><div class="shade"></div></div>
+    <div class="content gut">
+      <div class="kicker">What's a BOOM?</div>
+      <h2>The moment people stop scrolling, <span style="color:var(--sun)">then can't stop talking.</span></h2>
+      <div class="services">
+        <div class="svc"><h3>Spark</h3><p>Find the one true thing about you.</p></div>
+        <div class="svc"><h3>Fuse</h3><p>Shape it to land in one second.</p></div>
+        <div class="svc"><h3>Bang</h3><p>Shoot fast, cut tight, post where people look.</p></div>
+        <div class="svc"><h3>Echo</h3><p>Make it travel: shares, tags, the call a week later.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- Process -->
-  <section id="process" style="background: var(--boom-dark);">
-    <span class="section-tag">How It Works</span>
-    <h2 class="section-title">Simple. Fast. <span>No BS.</span></h2>
-    
-    <div class="process-grid">
-      <div class="process-step reveal"><h3>You Say Yes</h3><p>Reply to our email, fill out the form, or call. We confirm scope and start the same day.</p></div>
-      <div class="process-step reveal"><h3>We Diagnose</h3><p>We audit your site, SEO, reviews, Google listing, competitors, and mobile experience. Every pixel.</p></div>
-      <div class="process-step reveal"><h3>You Get the Report</h3><p>A clear, prioritized action plan. Not jargon. Not a 90-page PDF nobody reads. Steps ranked by impact.</p></div>
-      <div class="process-step reveal"><h3>We Walk You Through It</h3><p>60-minute call. We explain everything, answer questions, and tell you exactly what to do first.</p></div>
-    </div>
-  </section>
+  <div class="act gut" id="brand"><h2>Brand Work</h2><p>Spots, films, shoots and social for brands that need it made right.</p></div>
+  <section class="panel" data-project="siemens"></section>
+  <section class="panel" data-project="eze"></section>
+  <section class="panel" data-project="maybelline"></section>
+  <section class="panel" data-project="degree"></section>
+  <section class="panel" data-project="uneeda"></section>
 
-  <!-- Who It's For -->
-  <section>
-    <span class="section-tag">Built For</span>
-    <h2 class="section-title">Practices That Want <span>More Patients</span></h2>
-    <div class="audience-grid">
-      <div class="audience-card reveal"><div class="audience-icon">🦷</div><h3>Dentists</h3><p>General, cosmetic, pediatric, orthodontics. If patients Google you, we can help.</p></div>
-      <div class="audience-card reveal"><div class="audience-icon">⚕️</div><h3>Physicians</h3><p>Primary care, specialists, concierge practices. Stand out in a crowded market.</p></div>
-      <div class="audience-card reveal"><div class="audience-icon">💆</div><h3>Med Spas & Aesthetics</h3><p>Your brand IS your business. Make sure it looks as good as your results.</p></div>
-      <div class="audience-card reveal"><div class="audience-icon">🏥</div><h3>Multi-Location</h3><p>Consistent brand across locations. One strategy, multiple markets.</p></div>
-    </div>
-  </section>
+  <div class="act gut" id="artists"><h2>Artists</h2><p>Live sessions, music videos and artist content where the performance turns into a story.</p></div>
+  <section class="panel" data-project="l3"></section>
+  <section class="panel" data-project="steph"></section>
 
-  <!-- About -->
-  <section id="about" style="background: var(--boom-dark);">
-    <div class="about-content">
-      <div class="about-text">
-        <h2>20 Years of Advertising. <span>Zero Tolerance for Bad Websites.</span></h2>
-        <p>BOOMaLA was founded by a seasoned advertising copywriter and UX strategist who's built campaigns, taglines, commercials, and websites for over two decades. We use AI-powered tools and human expertise to deliver in days what agencies take months to do — at a fraction of the cost.</p>
-        <p>We specialize in healthcare because we understand the stakes. Your online presence isn't vanity — it's revenue.</p>
-        <div class="about-stats">
-          <div class="stat"><span class="stat-number">20+</span><span class="stat-label">Years Experience</span></div>
-          <div class="stat"><span class="stat-number">$500</span><span class="stat-label">Starting At</span></div>
-        </div>
+  <div class="act gut" id="builds"><h2>Builds</h2><p>Brands, websites and apps. Built so every piece looks like it came from the same place.</p></div>
+  <section class="panel" data-project="biolux"></section>
+  <section class="panel" data-project="l3site"></section>
+
+  <section class="room gut" id="writers">
+    <div class="room-head">
+      <div class="kicker">Writers' Room</div>
+      <h2>Stories in development.</h2>
+      <p>Series and formats I'm writing and developing for television. Pitch materials available on request.</p>
+    </div>
+    <ol class="slate">
+      <li><span class="fmt">Dramedy · Multi-season</span><h3>Modern Divorce</h3><p>A man digs for the calm, centered version of himself buried under years of marriage chaos, and keeps missing what's in front of him until it clicks.</p></li>
+      <li><span class="fmt">Drama · Series</span><h3>OG</h3><p>Suburbia today, sitting on top of the San Fernando Valley's buried gang history. Built from firsthand accounts of the people who lived it.</p></li>
+      <li><span class="fmt">Drama · Old Hollywood</span><h3>The Berman Project</h3><p>A drama set in the world of old Hollywood.</p></li>
+      <li><span class="fmt">Comedy · Series</span><h3>The Uber Pitch</h3><p>Two strangers meet in an Uber. One of them can't stop trying to figure out how to sell a show.</p></li>
+      <li><span class="fmt">Drama · Limited</span><h3>The Hat</h3><p>The history of one feathered hat, told through every head that wore it.</p></li>
+      <li><span class="fmt">Animated · Kids</span><h3>Little Red Rising Hood</h3><p>Bedtime stories a dad and his daughter made up together, 60-plus episodes and counting, now becoming an animated series.</p></li>
+      <li><span class="fmt">Unscripted · Format</span><h3>Chairs</h3><p>A man with two beach chairs sits down with strangers and draws out the real story.</p></li>
+    </ol>
+    <div class="pitch">
+      <div>
+        <div class="kicker">Pitch &amp; Decks</div>
+        <h3>Got a show, a film or a slate? I'll help you sell it.</h3>
+        <p>Concept development, loglines, series bibles and full pitch decks. Recent work includes a three-film investment slate, an unscripted content slate and feature pitch decks.</p>
       </div>
-      <div class="about-image"></div>
+      <a class="watch" href="#contact">Start a pitch</a>
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="cta">
-    <div class="cta-content reveal">
-      <h2>Ready to See<span>For Yourself?</span></h2>
-      <p>Get your BOOMprint audit. 48 hours. $500. The clarity you need to stop losing patients.</p>
-      <a href="#contact" class="btn-primary">
-        GET STARTED
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-      </a>
+  <div class="act gut" id="podcast"><h2>PULL UP<br><span style="color:var(--sun)">with Jersey Jon</span></h2><p>I pull up on the people and places that make the Valley go. The stories that don't fit in a 30-second spot.</p></div>
+  <section class="panel" data-project="pod"></section>
+
+  <div class="act gut" id="words"><h2>In their words.</h2><p>What it's like to make something with Jon.</p></div>
+  <section class="panel" data-project="halen"></section>
+
+  <div class="act gut" id="jersey"><h2>Now I can do something for you.</h2><p>I'm out every day meeting the best local businesses in the Valley. I come in, meet you, put you on camera and tag you. Then I show you what's holding your brand back.</p></div>
+  <section class="panel" data-project="jj1"></section>
+  <section class="panel" data-project="jj2"></section>
+  <section class="panel" data-project="jj3"></section>
+
+  <section class="panel contact" id="contact">
+    <div class="content gut">
+      <div class="kicker">Creative direction · Brand · Producing</div>
+      <h2>Light the fuse.</h2>
+      <p>Tell me what you're making. I'll tell you where the BOOM is.</p>
+      <div class="addr" id="addr">jon@boomala.com<br>(415) 867-4495</div>
+      <button class="copy" type="button" id="copyBtn">Copy email</button>
     </div>
   </section>
+  <footer class="gut"><span>BOOMaLA · Creative direction by Jersey Jon · Est. 2026</span><span><a href="practices.html" style="color:inherit">Medical &amp; dental practices →</a></span></footer>
+</main>
 
-  <!-- Contact -->
-  <section id="contact">
-    <div class="contact-content">
-      <div class="contact-info">
-        <h2>Let's <span>Talk</span></h2>
-        <p>Fill out the form and we'll get back to you within 24 hours. Or just call — we pick up.</p>
-        <div class="contact-details">
-          <div class="contact-item">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-            <a href="tel:4158674495">(415) 867-4495</a>
-          </div>
-          <div class="contact-item">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-            <a href="/cdn-cgi/l/email-protection#bad2dfd6d6d5fad8d5d5d7dbd6db94d9d5d7"><span class="__cf_email__" data-cfemail="d5bdb0b9b9ba95b7babab8b4b9b4fbb6bab8">[email&#160;protected]</span></a>
-          </div>
-        </div>
-      </div>
-      <div class="contact-form">
-        <form action="https://formspree.io/f/mqeqedlj" method="POST">
-          <div class="form-group"><label for="name">Your Name</label><input type="text" id="name" name="name" required></div>
-          <div class="form-group"><label for="email">Email Address</label><input type="email" id="email" name="email" required></div>
-          <div class="form-group"><label for="phone">Phone Number</label><input type="tel" id="phone" name="phone"></div>
-          <div class="form-group"><label for="practice">Practice Name</label><input type="text" id="practice" name="practice"></div>
-          <div class="form-group"><label for="website">Current Website URL</label><input type="url" id="website" name="website"></div>
-          <div class="form-group">
-            <label for="service">What are you interested in?</label>
-            <select id="service" name="service" required>
-              <option value="">Select a service...</option>
-              <option value="boomprint">BOOMprint Audit — $500</option>
-              <option value="patient-growth">Patient Growth Package — $1,500</option>
-              <option value="full-launch">Full Brand Launch — $5,000</option>
-              <option value="not-sure">Not sure yet — let's talk</option>
-            </select>
-          </div>
-          <div class="form-group"><label for="message">Tell us about your practice (optional)</label><textarea id="message" name="message"></textarea></div>
-          <button type="submit" class="btn-primary btn-full">GET STARTED <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button>
-        </form>
-      </div>
-    </div>
-  </section>
+<div id="lightbox" hidden>
+  <video id="lbVideo" playsinline controls></video>
+  <div class="missing" id="lbMissing" hidden><div><b id="lbTitle"></b>Video coming soon.</div></div>
+  <button class="navbtn close" type="button" id="lbClose">Close</button>
+</div>
 
-  <!-- Footer -->
-  <footer>
-    <div class="footer-content">
-      <img src="logo.png" alt="BOOMaLA" class="footer-logo">
-      <ul class="footer-links">
-        <li><a href="work.html">BOOMs</a></li>
-        <li><a href="services.html">Plans</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="faq.html">FAQ</a></li>
-      <li><a href="contact.html">Connect</a></li>
-      </ul>
-      <div class="footer-social">
-        <a href="https://instagram.com/boom2boom_la" target="_blank" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
-        <a href="https://linkedin.com/company/boomala" target="_blank" aria-label="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
-      </div>
-    </div>
-    <div class="fo
+<script>
+/* ---------- EDIT HERE: every clip on the site ----------
+   Put each file in a /videos folder next to this page with these names.
+   "reel" = the short cut used in the opening reel; "full" = the full piece behind the Watch button. */
+var CLIPS = {
+    "jj-services": {src:"videos/jerseyjon-hero.mp4"}
+};
+var PROJECTS = [
+  {id:"maybelline", cat:"Brand Work", name:"Maybelline", role:"Producer",          grade:"g-maybelline", reel:"videos/maybelline-reel.mp4", full:"videos/maybelline.mp4", blurb:"Beauty content built for social speed with the polish of a broadcast spot."},
+  {id:"degree", cat:"Brand Work",     name:"Degree",     role:"Photoshoot · Short-form video", grade:"g-degree", reel:"videos/degree.mp4", full:"videos/degree.mp4", stills:[], blurb:"One shoot, two outputs: campaign photography and short-form video, art directed so every still and every cut feels like the same brand."},
+  {id:"siemens",    cat:"Brand Work", name:"Siemens",    role:"This Building Changes Futures · Pine Grove Middle School", grade:"g-degree", reel:"videos/pine-grove.mp4", full:"videos/pine-grove.mp4", poster:"images/pine-grove.jpg", blurb:"A short film about a middle school and the students it is getting ready for jobs that don't exist yet."},
+  {id:"uneeda", cat:"Brand Work",     name:"Uneeda Bolt",role:"Creative Director", grade:"g-uneeda",     reel:"videos/uneeda-bolt-reel.mp4",full:"videos/uneeda-bolt.mp4",blurb:"Brand world, concept and on-set direction."},
+  {id:"eze", cat:"Brand Work",        name:"Eze",        role:"Creative Director · Beach Walk", grade:"g-eze", reel:"videos/beach-walk.mp4", full:"videos/beach-walk.mp4", poster:"images/beach-walk.jpg", blurb:"Golden hour on the shoreline. Light, easy, and made to feel like the best day of summer."},
+  {id:"steph", cat:"Artists",      name:"Steph Camacho", role:"Coke Studio L.A. Live · Producing · Creative direction", grade:"g-steph", reel:"videos/steph-camacho-reel.mp4", full:"videos/steph-camacho.mp4", blurb:"A five-part live session for the Colombian singer-songwriter: four songs and an acoustic moment, shot across two rooms in one day."},
+  {id:"l3", cat:"Artists",         name:"L3",         role:"Coke Studio L.A. Live · Artist content · Brand", grade:"g-l3", reel:"videos/l3-black-and-white.mp4", loop:"videos/l3-bout-to-get-lit.mp4", full:"videos/l3-bout-to-get-lit.mp4", stills:["images/l3-booth.jpg","images/l3-closeup.jpg","images/l3-desk.jpg"], blurb:"A studio day for the L.A. rapper, planned around one goal: leave with enough content to keep the album rollout going."},
+  {id:"jj1",        name:"I show up.",      role:"Jersey Jon · Free", grade:"g-jj", reel:"videos/blinkies.mp4", full:"videos/blinkies.mp4", poster:"images/blinkies.jpg", blurb:"A real conversation at your counter, shot on the spot."},
+  {id:"jj2",        name:"You get posted.", role:"Jersey Jon · Free", grade:"g-jj", reel:"videos/winn-vw.mp4", full:"videos/winn-vw.mp4", poster:"images/winn-vw.jpg", blurb:"A captioned story with your name on it, out the same day on @jerseyjon76."},
+  {id:"jj3",        name:"Your BOOMprint.", role:"Jersey Jon · Next step", grade:"g-uneeda", reel:"videos/prime-pizza.mp4", full:"videos/prime-pizza.mp4", poster:"images/prime-pizza.jpg", blurb:"A digital audit of your Google listing, reviews, website and social, with the three fixes that matter most."},
+  {id:"halen", cat:"In their words",      name:"Halen",           role:"In their words", grade:"g-jj", reel:"videos/halen.mp4", full:"videos/halen.mp4", blurb:"“Halen's best line about working with Jon goes here.”"},
+  {id:"biolux",     cat:"Builds",     name:"BioLux",     role:"Website · App · Fence estimator", grade:"g-degree", stills:["images/biolux-hero.jpg","images/biolux-app.jpg","images/biolux-estimator.jpg","images/biolux-decking.jpg"], link:"https://boomala.com/case-study-biolux.html", linkText:"See the case study", blurb:"Premium composite fencing that looked ordinary online. A full site, an app to visualize products on-site and an instant fence estimator that turns browsers into quotes."},
+  {id:"l3site",     cat:"Builds",     name:"L3 Website", role:"Artist site · In progress", grade:"g-l3", stills:["images/l3site-1.jpg","images/l3site-2.jpg"], blurb:"Song previews, the Coke Studio session and booking in one place, in his cream, black and red look."},
+  {id:"pod", cat:"PULL UP",        name:"PULL UP",         role:"The podcast · with Jersey Jon", grade:"g-eze", reel:"videos/pullup-mark-my-words.mp4", loop:"videos/pullup-mental-peace.mp4", full:"videos/pullup-mental-peace.mp4", blurb:"Two chairs, one ball, no script. Artists, owners and people who made something out of nothing, talking about how the BOOM actually happened."},
+];
+var REEL_ORDER = ["l3","siemens","steph","maybelline","eze","degree","uneeda","pod","halen"];
+var MAX_CLIP_SECONDS = 10;    // each reel clip plays 10 seconds (Watch buttons still play full length)
+var MISSING_CARD_SECONDS = 2.4; // title card time when a clip file isn't there yet
+/* ------------------------------------------------------- */
+
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var byId = {}; PROJECTS.forEach(function(p){ byId[p.id] = p; });
+  var playSVG = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1v8l7-4z" fill="currentColor"/></svg>';
+
+  // Build project panels
+  document.querySelectorAll('.panel[data-project]').forEach(function(el){
+    var p = byId[el.dataset.project];
+    el.id = el.id || ('p-' + p.id);
+    if (p.stills && p.stills.length) setTimeout(function(){
+      var fb = el.querySelector('.fallback'), i = 0;
+      p.stills.forEach(function(src, n){ var d = document.createElement('div'); d.className = 'shot' + (n ? '' : ' on'); d.style.backgroundImage = 'url(' + src + ')'; fb.appendChild(d); });
+      var shots = fb.querySelectorAll('.shot');
+      if (shots.length > 1) setInterval(function(){ shots[i].classList.remove('on'); i = (i + 1) % shots.length; shots[i].classList.add('on'); }, 3500);
+    }, 0);
+    el.innerHTML =
+      '<div class="media"><div class="fallback ' + p.grade + '"' + (p.poster ? ' style="background:url(' + p.poster + ') center/cover"' : '') + '></div>' + ((p.loop || p.reel) ? '<video muted loop playsinline preload="none" data-src="' + (p.loop || p.reel) + '"></video>' : '') + '<div class="grain"></div><div class="shade"></div></div>' +
+      '<div class="content gut"><div class="kicker">' + p.role + '</div><div class="row"><div><h2>' + p.name + '</h2><p>' + p.blurb + '</p></div>' +
+      (p.link ? '<a class="watch" href="' + p.link + '" target="_blank" rel="noopener">' + p.linkText + ' \u2197</a>' : (p.full ? '<button class="watch" type="button" data-watch="' + p.id + '">' + playSVG + 'Watch</button>' : '')) + '</div></div>';
+  });
+
+  // Named background clips
+  document.querySelectorAll('video[data-clip]').forEach(function(v){ v.dataset.src = CLIPS[v.dataset.clip].src; });
+
+  function load(v){
+    if (v.dataset.loaded) return; v.dataset.loaded = 1;
+    v.addEventListener('playing', function(){ v.classList.add('on'); });
+    v.addEventListener('loadedmetadata', function(){ v.classList.toggle('vert', v.videoHeight > v.videoWidth); });
+    v.addEventListener('error', function(){ v.remove(); }, {once:true});
+    v.src = v.dataset.src;
+    var pr = v.play(); if (pr && pr.catch) pr.catch(function(){});
+  }
+  // Gate loop starts right away (muted)
+
+  // Site panels: play when on screen, pause when off
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      var v = e.target;
+      if (e.isIntersecting){ if (!v.dataset.loaded) load(v); else { var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); } }
+      else if (v.dataset.loaded && v.isConnected) v.pause();
+    });
+  }, {threshold:.25}) : null;
+
+  // ---------- Reel ----------
+  var rv = $('reelVideo'), idx = -1, timer = null, muted = false, reelRunning = false;
+  var bar = $('progress');
+  REEL_ORDER.forEach(function(){ bar.appendChild(document.createElement('span')).appendChild(document.createElement('i')); });
+  var bars = bar.children;
+
+  function tick(dur){
+    var fill = bars[idx].firstChild;
+    fill.style.transition = 'none'; fill.style.width = '0';
+    void fill.offsetWidth;
+    fill.style.transition = 'width ' + dur + 's linear'; fill.style.width = '100%';
+  }
+  function next(){
+    clearTimeout(timer);
+    if (idx >= 0) bars[idx].classList.add('done');
+    idx++;
+    if (idx >= REEL_ORDER.length){ endReel(); return; }
+    var p = byId[REEL_ORDER[idx]];
+    $('reelFallback').className = 'fallback ' + p.grade; $('reelFallback').style.background = p.poster ? 'url(' + p.poster + ') center/cover' : '';
+    $('reelRole').textContent = p.cat || p.role; $('reelName').textContent = p.name;
+    $('reelCardText').textContent = p.name; $('reelCard').classList.remove('show');
+    rv.classList.remove('on'); rv.muted = muted;
+    var settled = false;
+    rv.onloadedmetadata = function(){ rv.classList.toggle('vert', rv.videoHeight > rv.videoWidth); };
+    rv.onplaying = function(){ if (settled) return; settled = true; rv.classList.add('on');
+      var full = isFinite(rv.duration) && rv.duration > 0 ? rv.duration : 30;
+      var d = MAX_CLIP_SECONDS > 0 ? Math.min(MAX_CLIP_SECONDS, full) : full;
+      tick(d); rv.onended = next; if (MAX_CLIP_SECONDS > 0) timer = setTimeout(next, d*1000); };
+    rv.onerror = function(){ if (settled) return; settled = true; next(); };
+    rv.src = p.reel;
+    var pr = rv.play(); if (pr && pr.catch) pr.catch(function(){ if (!settled){ settled = true; next(); } });
+    timer = setTimeout(function(){ if (!settled){ settled = true; next(); } }, 4000);
+  }
+  function titleCard(){
+    clearTimeout(timer);
+    $('reelCard').classList.add('show');
+    tick(MISSING_CARD_SECONDS);
+    timer = setTimeout(next, MISSING_CARD_SECONDS*1000);
+  }
+  function startReel(){
+    reelRunning = true; idx = -1;
+    Array.prototype.forEach.call(bars, function(b){ b.classList.remove('done'); b.firstChild.style.width = '0'; });
+    $('reel').classList.remove('out'); $('reel').classList.add('live');
+    next();
+  }
+  function endReel(){
+    clearTimeout(timer); rv.pause(); reelRunning = false;
+    $('reel').classList.add('out'); $('reel').classList.remove('live');
+    showSite();
+  }
+  function showSite(){
+    var s = $('site'); s.hidden = false;
+    requestAnimationFrame(function(){ s.classList.add('live'); });
+    if (io) document.querySelectorAll('#site video[data-src]').forEach(function(v){ io.observe(v); });
+    window.scrollTo(0,0);
+  }
+
+  // Intro sting: riser into a BOOM, made live in the browser (no file needed).
+  // Canvas explosion: fireball, embers, debris, smoke.
+  function blast(){
+    var cv = document.getElementById('boomcv'); if (!cv) return;
+    var dpr = Math.min(2, window.devicePixelRatio || 1), W = cv.width = innerWidth*dpr, H = cv.height = innerHeight*dpr, x = cv.getContext('2d');
+    var cx = W/2, cy = H/2, R = Math.hypot(W, H), P = [], t0 = performance.now();
+    function add(n, f){ for (var i = 0; i < n; i++) P.push(f()); }
+    add(260, function(){ var a = Math.random()*6.283, v = (4 + Math.random()*26)*dpr; return {k:'ember', x:cx, y:cy, vx:Math.cos(a)*v, vy:Math.sin(a)*v, r:(1 + Math.random()*3.5)*dpr, life:1, d:.006 + Math.random()*.012}; });
+    add(70, function(){ var a = Math.random()*6.283, v = (6 + Math.random()*18)*dpr; return {k:'debris', x:cx, y:cy, vx:Math.cos(a)*v, vy:Math.sin(a)*v - 6*dpr, r:(3 + Math.random()*7)*dpr, rot:Math.random()*6, vr:(Math.random() - .5)*.6, life:1, d:.006 + Math.random()*.006}; });
+    add(46, function(){ var a = Math.random()*6.283, v = (1 + Math.random()*6)*dpr; return {k:'smoke', x:cx + Math.cos(a)*40*dpr, y:cy + Math.sin(a)*40*dpr, vx:Math.cos(a)*v, vy:Math.sin(a)*v - 1.2*dpr, r:(60 + Math.random()*120)*dpr, life:1, d:.004 + Math.random()*.004}; });
+    function frame(now){
+      var e = (now - t0)/1000; x.clearRect(0, 0, W, H);
+      var alive = 0;
+      for (var i = 0; i < P.length; i++){ var p = P[i]; if (p.life <= 0) continue; alive++;
+        p.x += p.vx; p.y += p.vy; p.life -= p.d;
+        if (p.k === 'ember'){ p.vx *= .965; p.vy = p.vy*.965 + .18*dpr; x.globalCompositeOperation = 'lighter'; x.fillStyle = 'rgba(255,' + (150 + 100*p.life|0) + ',' + (60*p.life|0) + ',' + p.life + ')'; x.beginPath(); x.arc(p.x, p.y, p.r*(.5 + p.life), 0, 6.283); x.fill(); }
+        else if (p.k === 'debris'){ p.vx *= .98; p.vy = p.vy*.98 + .45*dpr; p.rot += p.vr; x.globalCompositeOperation = 'source-over'; x.save(); x.translate(p.x, p.y); x.rotate(p.rot); x.fillStyle = 'rgba(30,24,22,' + p.life + ')'; x.fillRect(-p.r, -p.r*.5, p.r*2, p.r); x.restore(); }
+        else { p.vx *= .985; p.vy *= .985; p.r *= 1.012; x.globalCompositeOperation = 'source-over'; var sg = x.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r); sg.addColorStop(0, 'rgba(70,60,58,' + p.life*.45 + ')'); sg.addColorStop(1, 'rgba(70,60,58,0)'); x.fillStyle = sg; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.283); x.fill(); }
+      }
+      x.globalCompositeOperation = 'source-over';
+      // fireball
+      if (e < 1.4){ var fr = R*.08 + R*.55*(1 - Math.pow(1 - Math.min(1, e/1.1), 3)), fa = Math.max(0, 1 - e/1.4);
+        var g = x.createRadialGradient(cx, cy, 0, cx, cy, fr); g.addColorStop(0, 'rgba(255,255,240,' + fa + ')'); g.addColorStop(.25, 'rgba(255,210,122,' + fa + ')'); g.addColorStop(.55, 'rgba(255,94,91,' + fa*.85 + ')'); g.addColorStop(1, 'rgba(60,20,20,0)');
+        x.globalCompositeOperation = 'lighter'; x.fillStyle = g; x.beginPath(); x.arc(cx, cy, fr, 0, 6.283); x.fill(); }
+      x.globalCompositeOperation = 'source-over';
+      if (alive && e < 5) requestAnimationFrame(frame); else x.clearRect(0, 0, W, H);
+    }
+    requestAnimationFrame(frame);
+  }
+  function sting(){
+    // Visual: flash + shockwave + shake at the hit.
+    var fx = document.getElementById('boomfx');
+    if (fx && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+      setTimeout(function(){ fx.classList.remove('go'); void fx.offsetWidth; fx.classList.add('go'); document.body.classList.add('shake'); setTimeout(function(){ document.body.classList.remove('shake'); }, 450); }, 450);
+    }
+    try {
+      var A = new (window.AudioContext || window.webkitAudioContext)(), t = A.currentTime, HIT = t + .45;
+      var comp = A.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 8; comp.attack.value = .002; comp.release.value = .4;
+      var out = A.createGain(); out.gain.value = 1.4; out.connect(comp); comp.connect(A.destination);
+      var len = A.sampleRate * 4, buf = A.createBuffer(1, len, A.sampleRate), d = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) d[i] = Math.random()*2-1;
+      function noise(start, stop){ var n = A.createBufferSource(); n.buffer = buf; n.start(start); n.stop(stop); return n; }
+      var curve = new Float32Array(1024); for (var k = 0; k < 1024; k++){ var x = k/512 - 1; curve[k] = Math.tanh(x*6); }
+      // 1. riser
+      var r = noise(t, HIT), bp = A.createBiquadFilter(), rg = A.createGain();
+      bp.type = 'bandpass'; bp.Q.value = 4; bp.frequency.setValueAtTime(200, t); bp.frequency.exponentialRampToValueAtTime(8000, HIT);
+      rg.gain.setValueAtTime(.0001, t); rg.gain.exponentialRampToValueAtTime(.5, HIT - .02); rg.gain.setValueAtTime(.0001, HIT);
+      r.connect(bp); bp.connect(rg); rg.connect(out);
+      // 2. sub drop
+      var o = A.createOscillator(), og = A.createGain(); o.type = 'sine';
+      o.frequency.setValueAtTime(160, HIT); o.frequency.exponentialRampToValueAtTime(30, HIT + .7);
+      og.gain.setValueAtTime(.0001, HIT); og.gain.exponentialRampToValueAtTime(1.6, HIT + .01); og.gain.exponentialRampToValueAtTime(.0001, HIT + 1.6);
+      o.connect(og); og.connect(out); o.start(HIT); o.stop(HIT + 3.6);
+      // 3. distorted blast
+      var bl = noise(HIT, HIT + 1.6), ws = A.createWaveShaper(), lp = A.createBiquadFilter(), bg = A.createGain();
+      ws.curve = curve; lp.type = 'lowpass'; lp.frequency.setValueAtTime(5000, HIT); lp.frequency.exponentialRampToValueAtTime(180, HIT + 1.5);
+      bg.gain.setValueAtTime(1.2, HIT); bg.gain.exponentialRampToValueAtTime(.0001, HIT + 1.6);
+      bl.connect(ws); ws.connect(lp); lp.connect(bg); bg.connect(out);
+      // 4. rumble tail
+      var ru = noise(HIT + .05, HIT + 4), rl = A.createBiquadFilter(), rug = A.createGain();
+      rl.type = 'lowpass'; rl.frequency.value = 120;
+      rug.gain.setValueAtTime(.0001, HIT); rug.gain.exponentialRampToValueAtTime(2.4, HIT + .15); rug.gain.exponentialRampToValueAtTime(.0001, HIT + 1.8);
+      ru.connect(rl); rl.connect(rug); rug.connect(out);
+      // 4b. echo boom off the walls
+      var o2 = A.createOscillator(), o2g = A.createGain(); o2.type = 'triangle';
+      o2.frequency.setValueAtTime(90, HIT + .32); o2.frequency.exponentialRampToValueAtTime(30, HIT + 1.3);
+      o2g.gain.setValueAtTime(.0001, HIT + .32); o2g.gain.exponentialRampToValueAtTime(.7, HIT + .34); o2g.gain.exponentialRampToValueAtTime(.0001, HIT + 2.4);
+      o2.connect(o2g); o2g.connect(out); o2.start(HIT + .32); o2.stop(HIT + 2.5);
+      // 5. debris crackle
+      for (var c = 0; c < 10; c++){ var st = HIT + .1 + Math.random()*.8, cr = noise(st, st + .05), hp = A.createBiquadFilter(), cg = A.createGain();
+        hp.type = 'highpass'; hp.frequency.value = 2500; cg.gain.setValueAtTime(.25*Math.random(), st); cg.gain.exponentialRampToValueAtTime(.0001, st + .05);
+        cr.connect(hp); hp.connect(cg); cg.connect(out); }
+    } catch(e){}
+  }
+  $('enter').addEventListener('click', function(){
+    $('gate').classList.add('out');
+    var gv = document.querySelector('#gate video'); if (gv && gv.isConnected) gv.pause();
+    sting(); setTimeout(startReel, 450);
+  });
+  $('skipGate').addEventListener('click', function(){ $('gate').classList.add('out'); showSite(); });
+  $('skipReel').addEventListener('click', endReel);
+  $('nextBtn').addEventListener('click', next);
+  $('muteBtn').addEventListener('click', function(){ muted = !muted; rv.muted = muted; this.textContent = muted ? 'Sound on' : 'Sound off'; });
+  $('replay').addEventListener('click', startReel);
+  var nav = $('siteNav'), mb = $('menuBtn');
+  mb.addEventListener('click', function(){ var o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o); mb.textContent = o ? 'Close' : 'Menu'; });
+  nav.addEventListener('click', function(e){ if (e.target.closest('a')){ nav.classList.remove('open'); mb.setAttribute('aria-expanded', false); mb.textContent = 'Menu'; } });
+  document.addEventListener('keydown', function(e){
+    if (reelRunning && e.key === 'Escape') endReel();
+    if (!$('lightbox').hidden && e.key === 'Escape') closeLb();
+  });
+
+  // ---------- Watch: full-screen player ----------
+  var lb = $('lightbox'), lbv = $('lbVideo');
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-watch]'); if (!b) return;
+    var p = byId[b.dataset.watch];
+    $('lbTitle').textContent = p.name; $('lbMissing').hidden = true; lbv.hidden = false;
+    lbv.onerror = function(){ lbv.hidden = true; $('lbMissing').hidden = false; };
+    lbv.src = p.full; lb.hidden = false;
+    var pr = lbv.play(); if (pr && pr.catch) pr.catch(function(){});
+  });
+  function closeLb(){ lbv.pause(); lbv.removeAttribute('src'); lbv.load(); lb.hidden = true; }
+  $('lbClose').addEventListener('click', closeLb);
+
+  // ---------- Copy email ----------
+  $('copyBtn').addEventListener('click', function(){
+    var btn = this;
+    function sel(){ var r = document.createRange(); r.selectNodeContents($('addr')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    try { navigator.clipboard.writeText('jon@boomala.com').then(function(){ btn.textContent = 'Copied'; setTimeout(function(){ btn.textContent = 'Copy email'; }, 1600); }, sel); }
+    catch(err){ sel(); }
+  });
+})();
+</script>
+
+</html>
