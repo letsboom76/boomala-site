@@ -147,6 +147,17 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .topnav nav.open a{opacity:1}
 }
 /* Writers' Room */
+.reads{background:var(--black);padding-block:70px 90px}
+.reads-head{max-width:40em;margin-bottom:34px}
+.reads-head h3{font-weight:900;font-size:clamp(34px,5vw,64px);line-height:.9;margin-bottom:12px}
+.reads-head p{color:var(--dim);margin:0}
+.reads-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px}
+.read{display:flex;flex-direction:column;gap:8px;color:inherit;text-decoration:none;min-width:0}
+.read img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;border:1px solid rgba(255,255,255,.12);transition:transform .4s,border-color .4s}
+.read:hover img{transform:translateY(-4px);border-color:var(--sun)}
+.read .kicker{margin:10px 0 0}
+.read b{font-family:var(--display);font-weight:900;font-size:clamp(24px,3vw,34px);text-transform:uppercase;line-height:1}
+.read i{font-style:normal;color:var(--dim)}
 .room{background:var(--slate);padding-block:110px 90px}
 .room-head h2{font-weight:900;font-size:clamp(48px,8vw,110px);line-height:.85;margin-bottom:14px}
 .room-head p{color:var(--dim);max-width:34em;margin:0}
@@ -228,7 +239,7 @@ footer{background:var(--black);color:var(--dim);font-size:14px;padding-block:24p
       <a href="#services">Services</a>
       <a href="#brand">Brand Work</a>
       <a href="#artists">Artists</a>
-      <a href="#builds">Builds</a>
+      <a href="#builds">Brand Strategy</a>
       <a href="#writers">Writers' Room</a>
       <a href="#podcast">PULL UP</a>
       <a href="#jersey">For your business</a>
@@ -277,11 +288,21 @@ footer{background:var(--black);color:var(--dim);font-size:14px;padding-block:24p
 
   <div class="act gut" id="artists"><h2>Artists</h2><p>Live sessions, music videos and artist content where the performance turns into a story.</p></div>
   <section class="panel" data-project="l3"></section>
-  <section class="panel" data-project="steph"></section>
-
-  <div class="act gut" id="builds"><h2>Builds</h2><p>Brands, websites and apps. Built so every piece looks like it came from the same place.</p></div>
-  <section class="panel" data-project="biolux"></section>
   <section class="panel" data-project="l3site"></section>
+  <section class="panel" data-project="steph"></section>
+  <section class="reads gut" aria-label="Artist brand reads">
+    <div class="reads-head"><div class="kicker">On paper first</div><h3>Every artist gets a read.</h3><p>Before a single shoot: what you already have, where it isn't working yet, the look, the roadmap and the weekly rhythm. Written plainly, theirs to keep.</p></div>
+    <div class="reads-grid">
+      <a class="read" href="coke/lthrizzl3/" target="_blank" rel="noopener"><img src="images/doc-l3.jpg" alt="L3 brand read and roadmap, cover page" loading="lazy"><span class="kicker">Artist brand read · L3</span><b>The Read. The Road.</b><i>Where he stands, what's slowing him down, and the plan to a sold-out SoFi.</i></a>
+      <a class="read" href="coke/maddlucas/" target="_blank" rel="noopener"><img src="images/doc-maddlucas.jpg" alt="Madd Lucas brand read, cover page" loading="lazy"><span class="kicker">Artist brand read · Madd Lucas</span><b>The Read.</b><i>79.4K followers, a new album and a band. What's working, the gaps, edit ideas and a posting schedule.</i></a>
+    </div>
+  </section>
+
+  <div class="act gut" id="builds"><h2>Brand<br>Strategy</h2><p>Strategy first, then everything that comes out of it: names, frameworks, identities, sites, apps and social. Built so every piece looks like it came from the same place.</p></div>
+  <section class="panel" data-project="biolux"></section>
+  <section class="panel" data-project="slava"></section>
+  <section class="panel" data-project="minimouthz"></section>
+  <section class="panel" data-project="tapouts"></section>
 
   <section class="room gut" id="writers">
     <div class="room-head">
@@ -349,7 +370,7 @@ var PROJECTS = [
   {id:"degree", cat:"Brand Work",     name:"Degree",     role:"Photoshoot · Short-form video", grade:"g-degree", reel:"videos/degree.mp4", full:"videos/degree.mp4", stills:[], blurb:"One shoot, two outputs: campaign photography and short-form video, art directed so every still and every cut feels like the same brand."},
   {id:"siemens",    cat:"Brand Work", name:"Siemens",    role:"This Building Changes Futures · Pine Grove Middle School", grade:"g-degree", reel:"videos/pine-grove.mp4", full:"videos/pine-grove.mp4", poster:"images/pine-grove.jpg", blurb:"A short film about a middle school and the students it is getting ready for jobs that don't exist yet."},
   {id:"uneeda", cat:"Brand Work",     name:"Uneeda Bolt",role:"Creative Director", grade:"g-uneeda",     reel:"videos/uneeda-bolt-reel.mp4",full:"videos/uneeda-bolt.mp4",blurb:"Brand world, concept and on-set direction."},
-  {id:"eze", cat:"Brand Work",        name:"Eze",        role:"Creative Director · Beach Walk", grade:"g-eze", reel:"videos/beach-walk.mp4", full:"videos/beach-walk.mp4", poster:"images/beach-walk.jpg", blurb:"Golden hour on the shoreline. Light, easy, and made to feel like the best day of summer."},
+  {id:"eze", cat:"Brand Work",        name:"Eze",        role:"Creative Director · Beach Walk", grade:"g-eze", reel:"videos/beach-walk.mp4", full:"videos/beach-walk.mp4", poster:"images/beach-walk.jpg", blurb:"Golden hour on the shoreline. Light, easy, and made to feel like the best day of summer. I also built the brand its Shopify store."},
   {id:"steph", cat:"Artists",      name:"Steph Camacho", role:"Coke Studio L.A. Live · Producing · Creative direction", grade:"g-steph", reel:"videos/steph-camacho-reel.mp4", full:"videos/steph-camacho.mp4", blurb:"A five-part live session for the Colombian singer-songwriter: four songs and an acoustic moment, shot across two rooms in one day."},
   {id:"l3", cat:"Artists",         name:"L3",         role:"Coke Studio L.A. Live · Artist content · Brand", grade:"g-l3", reel:"videos/l3-black-and-white.mp4", loop:"videos/l3-bout-to-get-lit.mp4", full:"videos/l3-bout-to-get-lit.mp4", stills:["images/l3-booth.jpg","images/l3-closeup.jpg","images/l3-desk.jpg"], blurb:"A studio day for the L.A. rapper, planned around one goal: leave with enough content to keep the album rollout going."},
   {id:"jj1",        name:"I show up.",      role:"Jersey Jon · Free", grade:"g-jj", reel:"videos/blinkies.mp4", full:"videos/blinkies.mp4", poster:"images/blinkies.jpg", blurb:"A real conversation at your counter, shot on the spot."},
@@ -357,8 +378,11 @@ var PROJECTS = [
   {id:"jj3",        name:"Your BOOMprint.", role:"Jersey Jon · Next step", grade:"g-uneeda", reel:"videos/prime-pizza.mp4", full:"videos/prime-pizza.mp4", poster:"images/prime-pizza.jpg", blurb:"A digital audit of your Google listing, reviews, website and social, with the three fixes that matter most."},
   {id:"jjreel", cat:"Jersey Jon", name:"Pull up.", role:"Jersey Jon · Out in the world", grade:"g-jj", reel:"videos/jerseyjon-sidecar.mp4", blurb:""},
   {id:"halen", cat:"In their words",      name:"Halen Dang",      role:"Client · on a kickoff call", grade:"g-jj", reel:"videos/halen.mp4", full:"videos/halen.mp4", blurb:"“I am genuinely impressed by you, and I want to work exclusively with you.”"},
-  {id:"biolux",     cat:"Builds",     name:"BioLux",     role:"Website · App · Fence estimator", grade:"g-degree", stills:["images/biolux-hero.jpg","images/biolux-app.jpg","images/biolux-estimator.jpg","images/biolux-decking.jpg"], link:"https://boomala.com/case-study-biolux.html", linkText:"See the case study", blurb:"Premium composite fencing that looked ordinary online. A full site, an app to visualize products on-site and an instant fence estimator that turns browsers into quotes."},
-  {id:"l3site",     cat:"Builds",     name:"L3 Website", role:"Artist site · In progress", grade:"g-l3", stills:["images/l3site-1.jpg","images/l3site-2.jpg"], blurb:"Song previews, the Coke Studio session and booking in one place, in his cream, black and red look."},
+  {id:"biolux",     cat:"Brand Strategy", name:"BioLux",     role:"Website · App · Fence estimator", grade:"g-degree", stills:["images/biolux-hero.jpg","images/biolux-app.jpg","images/biolux-estimator.jpg","images/biolux-decking.jpg"], link:"https://boomala.com/case-study-biolux.html", linkText:"See the case study", blurb:"Premium composite fencing that looked ordinary online. A full site, an app to visualize products on-site and an instant fence estimator that turns browsers into quotes."},
+  {id:"slava",      cat:"Brand Strategy", name:"Dr. Slava Shut", role:"Personal brand · Coaching program · Podcast", grade:"g-degree", stills:["images/slava-1.jpg","images/slava-2.jpg","images/slava-3.jpg"], link:"https://boomala.com/case-study-dr-slava.html", linkText:"See the case study", blurb:"A physical therapist, entrepreneur and financial advisor with too many messages. We built the 4 Pillars 4 Life framework (Faith, Family, Finance, Fitness) and hung the brand, the MasterMind coaching program and the podcast on it."},
+  {id:"minimouthz", cat:"Brand Strategy", name:"Mini Mouthz", role:"Brand identity · Website · Collateral", grade:"g-degree", stills:["images/minimouthz-1.jpg","images/minimouthz-2.jpg"], link:"https://boomala.com/case-study-mini-mouthz.html", linkText:"See the case study", blurb:"Pediatric myofunctional therapy that felt clinical. A warm sage-and-lips identity parents actually remember, plus the site, business cards and four educational rack cards."},
+  {id:"tapouts",    cat:"Brand Strategy", name:"Tapouts", role:"Social strategy · Kids' wellness app", grade:"g-degree", stills:["images/tapouts-1.jpg","images/tapouts-2.jpg"], link:"https://boomala.com/case-study-tapouts.html", linkText:"See the case study", blurb:"An app helping 20,000+ families turn anxiety into confidence. We built the social around what parents actually said, a testimonial series with one playful look and one clear ask."},
+  {id:"l3site",     cat:"Artists", name:"L3 Website", role:"Artist site · In progress", grade:"g-l3", stills:["images/l3site-1.jpg","images/l3site-2.jpg"], blurb:"Song previews, the Coke Studio session and booking in one place, in his cream, black and red look."},
   {id:"pod", cat:"PULL UP",        name:"PULL UP",         role:"The podcast · with Jersey Jon", grade:"g-eze", reel:"videos/pullup-mark-my-words.mp4", loop:"videos/pullup-mental-peace.mp4", full:"videos/pullup-mental-peace.mp4", blurb:"Two chairs, one ball, no script. Artists, owners and people who made something out of nothing, talking about how the BOOM actually happened."},
 ];
 var REEL_ORDER = ["maybelline","jjreel","l3","steph","eze","degree","uneeda","siemens","halen"];
