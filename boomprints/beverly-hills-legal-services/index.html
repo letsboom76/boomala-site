@@ -215,7 +215,7 @@ details.ep li.my{font-style:italic;color:var(--muted)}
   <div class="how">
     <div><b>One hour a week</b>We sit down and talk through one subject, like we did over coffee.</div>
     <div><b>One full episode</b>Lightly edited, on Spotify, Apple and YouTube.</div>
-    <div><b>Three short clips</b>Plus a quick myth-buster for LinkedIn and Instagram.</div>
+    <div><b>Two short clips</b>For LinkedIn and YouTube, posted for you.</div>
     <div><b>Every clip ends</b>With “General information, not legal advice,” and you approve each one before it posts.</div>
   </div>
   <div class="mo">MONTH 1 · WHY PLANNING MATTERS</div>
@@ -238,11 +238,13 @@ details.ep li.my{font-style:italic;color:var(--muted)}
 
 <section id="invest">
   <h2>What it costs</h2>
-  <p>I know timing matters, so I've kept this simple and light. We start with a free session, and the monthly fee covers everything above.</p>
+  <p>Before we can post anything, a few pieces need to be in place, so the first month is about building the foundation. After that, it's one simple monthly fee. I've kept it at a community rate, and I handle all the posting so you don't have to.</p>
   <div class="price">
-    <div class="pc dk"><div class="w">STEP 1 · GAME-PLAN SESSION</div><div class="amt">On me</div><p>We sit down, lock your topics and questions, and plan the first month. No cost, no commitment.</p></div>
-    <div class="pc"><div class="w">STEP 2 · WEEKLY PODCAST + CLIPS</div><div class="amt">$1,500<span style="font-size:18px;color:var(--muted)"> / month</span><s>$2,000</s></div><p>Four lightly edited episodes a month, about 12 short clips, LinkedIn and Instagram posting, the free download and a monthly email. Three months to start. Flat fee, no per-client fees, no ad spend.</p></div>
+    <div class="pc dk"><div class="w">STEP 1 · GAME-PLAN SESSION</div><div class="amt">On me</div><p>We sit down, lock your topics and questions, and plan the launch. No cost, no commitment.</p></div>
+    <div class="pc"><div class="w">STEP 2 · MONTH 1: LAUNCH</div><div class="amt">$2,500<s>$4,000</s></div><p>A rebuilt one-page website with your e-book as a free download, a refreshed LinkedIn profile and company page, your Google profile set up, the podcast's name, cover art and intro, YouTube, Spotify and Apple channels, and your first two episodes published. Can be split into two payments.</p></div>
+    <div class="pc"><div class="w">STEP 3 · MONTHS 2 AND 3: WEEKLY PODCAST</div><div class="amt">$1,500<span style="font-size:18px;color:var(--muted)"> / month</span><s>$2,500</s></div><p>Four lightly edited episodes a month and about eight short clips, posted for you on LinkedIn and YouTube. Flat fee, no per-client fees, no ad spend.</p></div>
   </div>
+  <p class="note">Three months total: $5,500. Instagram can be added later if you want it.</p>
 </section>
 
 <section id="questions">
@@ -352,8 +354,8 @@ document.getElementById("copylist").addEventListener("click",async e=>{
 });
 
 const phases=[
-  ["Weeks 1–4","Get found",["Game-plan session and topic list","Google profile claimed, reviews requested","Business email at your own domain","First shoots: trusts, probate, powers of attorney","E-book live as a free download"]],
-  ["Weeks 5–8","Show what you know",["Weekly shoots for practice owners","Three clips a week on LinkedIn and Instagram","First monthly email to past clients","Referral credit launched"]],
+  ["Weeks 1–4","Launch",["Game-plan session and topic list","New one-page website with the e-book download","LinkedIn profile and company page refreshed","Google profile claimed, reviews requested","Podcast channels set up, first two episodes live"]],
+  ["Weeks 5–8","Show what you know",["Weekly shoots for practice owners","Two clips a week on LinkedIn and YouTube","First monthly email to past clients","Referral credit launched"]],
   ["Weeks 9–12","Go after practice owners",["Real-story shoots: the 1031 exchange and more","Introductions to dentists through BOOMaLA's network","A small workshop for practice owners","Review which topics booked calls"]]
 ];
 document.getElementById("phaselist").innerHTML=phases.map(([w,t,items])=>`<div class="ph"><div class="w">${esc(w)}</div><h3>${esc(t)}</h3><ul>${items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
