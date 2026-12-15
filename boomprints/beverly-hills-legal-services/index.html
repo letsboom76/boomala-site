@@ -244,7 +244,7 @@ details.ep li.my{font-style:italic;color:var(--muted)}
   <p>Before we can post anything, a few pieces need to be in place, so the first month is about building the foundation. After that, it's one simple monthly fee. I've kept it at a community rate, and I handle all the posting so you don't have to.</p>
   <div class="price">
     <div class="pc dk"><div class="w">STEP 1 · GAME-PLAN SESSION</div><div class="amt">On me</div><p>We sit down, lock your topics and questions, and plan the launch. No cost, no commitment.</p></div>
-    <div class="pc"><div class="w">STEP 2 · MONTH 1: LAUNCH</div><div class="amt">$3,000<s>$4,000</s></div><p>A rebuilt one-page website with your e-book as a free download, a refreshed LinkedIn profile and company page, your Google profile set up, the podcast's name, cover art and intro, YouTube, Spotify and Apple channels, and your first two episodes published. I set all of it up for you. Can be split into two payments of $1,500.</p></div>
+    <div class="pc"><div class="w">STEP 2 · MONTH 1: LAUNCH</div><div class="amt">$3,000<s>$4,000</s></div><p>A rebuilt one-page website with your e-book as a free download, a refreshed LinkedIn profile and company page, your Google profile set up, the podcast's name, cover art and intro, your YouTube channel renamed and rebranded to match, Spotify and Apple set up, and your first two episodes published. I set all of it up for you. Can be split into two payments of $1,500.</p></div>
     <div class="pc"><div class="w">STEP 3 · MONTHS 2 AND 3: WEEKLY PODCAST</div><div class="amt">$1,500<span style="font-size:18px;color:var(--muted)"> / month</span><s>$2,500</s></div><p>Four lightly edited episodes a month and about eight short clips, posted for you on LinkedIn and YouTube. Flat fee, no per-client fees, no ad spend.</p></div>
   </div>
   <p class="note">Three months total: $6,000. Instagram can be added later if you want it.</p>
@@ -278,6 +278,7 @@ details.ep li.my{font-style:italic;color:var(--muted)}
   <ul>
     <li><a href="https://beverlyhillsestateplan.com/">beverlyhillsestateplan.com</a></li>
     <li>CJ's business card and booking page, <a href="https://calendly.com/bhlegal">calendly.com/bhlegal</a></li>
+    <li>Your YouTube channel, <a href="https://www.youtube.com/@Thetaxextinguisher">The tax extinguisher</a></li>
     <li>Our conversation on December 10, 2026</li>
     <li>Estate planning directories for Woodland Hills, including <a href="https://www.avvo.com/estate-planning-lawyer/ca/woodland_hills.html">Avvo</a> and <a href="https://www.justia.com/lawyers/estate-planning-and-probate/california/woodland-hills">Justia</a></li>
   </ul>
@@ -288,6 +289,7 @@ details.ep li.my{font-style:italic;color:var(--muted)}
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const good=[
+  ["Already on camera","105 Shorts on YouTube since January 2024. Being comfortable on camera is the hardest part of a podcast, and you've already done it."],
   ["The rare bundle","Estate planning, asset protection, entities and tax advice under one roof. Most planners can only do one of those well."],
   ["Stories that teach","The $1 million house in probate. The trust transfer that had to be undone for a 1031 exchange. Real stories sell trust better than any ad."],
   ["A broadcaster's instinct","You've hosted a legal Q&A radio show. You already know how to make the law interesting to people who don't care about the law."],
@@ -303,7 +305,7 @@ const score=[
   ["Contact setup","Calendly is great; Yahoo email isn't",4],
   ["Website","Very little content visible",3],
   ["Reviews & directories","Not found among local listings",2],
-  ["Video & social","Almost nothing showing what you know",2]
+  ["YouTube & social","105 Shorts, but few people seeing them",4]
 ];
 const col=v=>v>=7?"var(--ok)":v>=4?"var(--mid)":"var(--low)";
 document.getElementById("scorecard").innerHTML=score.map(([n,s,v])=>`<div class="row"><div class="n">${esc(n)}<small>${esc(s)}</small></div><div class="track"><div class="fill" style="width:${v*10}%;background:${col(v)}"></div></div><div class="v">${v}/10</div></div>`).join("");
@@ -317,14 +319,14 @@ document.getElementById("doorlist").innerHTML=doors.map(([t,steps,d])=>`<div cla
 
 const finds=[
   ["Visibility","People only see what you know once they're in your office",
-   ["No videos, articles or posts sharing your expertise","No reviews we could find","Not showing in the main local directories"],
-   ["One hour of filming a week, cut into short clips","Your e-book as a free download on the site","A claimed Google Business Profile with reviews"]],
+   ["105 YouTube Shorts already made, but 13 subscribers and mostly single-digit views","No reviews we could find","Not showing in the main local directories"],
+   ["Turn the Shorts habit into a weekly show with a clear topic plan","Your e-book as a free download on the site","A claimed Google Business Profile with reviews"]],
   ["The offer","Your best client isn't being spoken to",
    ["The card lists six services, from estate planning to timeshare exits and tribal court","Nothing speaks directly to dentists and practice owners","The bundle of estate, asset and tax isn't named or packaged"],
    ["A named offer, such as a Business Owner Protection Plan","A page written for dentists and practice owners","Other services kept, but behind the main offer"]],
   ["Trust signals","Small details that make a stranger hesitate",
-   ["A Yahoo address as the business email","A Beverly Hills name with a Woodland Hills office, unexplained","Credentials written differently from place to place"],
-   ["An @beverlyhillsestateplan.com email","One line on the site explaining the name","One credential line used everywhere"]],
+   ["A Yahoo address as the business email","The YouTube channel uses a different name, firm and website than your card","A 98% success-rate claim in the YouTube About section","Credentials written differently from place to place"],
+   ["An @beverlyhillsestateplan.com email","One name, one firm and one website everywhere, YouTube included","About text rewritten without success-rate claims","One credential line used everywhere"]],
   ["Follow-up","Clients finish their plan and never hear from you again",
    ["Estate planning is mostly a one-time purchase","No newsletter or check-in after a plan is signed","No reason for past clients to send friends"],
    ["A monthly email with one useful tip","A referral credit for past clients","A yearly reminder to review the plan"]]
@@ -357,13 +359,13 @@ document.getElementById("copylist").addEventListener("click",async e=>{
 });
 
 const phases=[
-  ["Weeks 1–4","Launch",["Game-plan session and topic list","New one-page website with the e-book download","LinkedIn profile and company page refreshed","Google profile claimed, reviews requested","Podcast channels set up, first two episodes live"]],
+  ["Weeks 1–4","Launch",["Game-plan session and topic list","New one-page website with the e-book download","LinkedIn profile and company page refreshed","Google profile claimed, reviews requested","YouTube channel rebranded, first two episodes live"]],
   ["Weeks 5–8","Show what you know",["Weekly shoots for practice owners","Two clips a week on LinkedIn and YouTube","First monthly email to past clients","Referral credit launched"]],
   ["Weeks 9–12","Go after practice owners",["Real-story shoots: the 1031 exchange and more","Introductions to dentists through BOOMaLA's network","A small workshop for practice owners","Review which topics booked calls"]]
 ];
 document.getElementById("phaselist").innerHTML=phases.map(([w,t,items])=>`<div class="ph"><div class="w">${esc(w)}</div><h3>${esc(t)}</h3><ul>${items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
 
-const qs=["How do you want your credentials listed: J.D., attorney or Esq.?","Which work do you want more of: trusts, asset protection, entities or tax?","How many past clients could we reach out to for reviews and the monthly email?","Who has the login for the website and any Google profile?","What's in the e-book today, and can we update it?","What's the story behind the Beverly Hills name?"];
+const qs=["How do you want your credentials listed: J.D., attorney or Esq.?","Which work do you want more of: trusts, asset protection, entities or tax?","How many past clients could we reach out to for reviews and the monthly email?","Who has the login for the website and any Google profile?","What's in the e-book today, and can we update it?","Which name should lead: Beverly Hills Legal Services or The Tax Extinguisher?"];
 document.getElementById("qlist").innerHTML=qs.map(q=>`<li>${esc(q)}</li>`).join("");
 }
 </script>
