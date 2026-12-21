@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HA Home Care · Physician Referral Kit</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2B2622;--soft:#4A423B;--muted:#5C534B;--copper:#7A4E2C;--brown:#6B4426;--cream:#F3E5D8;--line:#E2CDB9;--bg:#FAF6F1}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--copper)}
+h1,h2,h3{font-family:'Libre Baskerville',Georgia,serif;text-wrap:balance}
+.top{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff}
+.top .in{max-width:880px;margin:0 auto;padding:10px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.top a{color:#F3E5D8;text-decoration:none;font-weight:600;font-size:14px;padding:8px 0}
+.top .sp{flex:1}
+.top button{font:600 14px Inter,sans-serif;background:#B8825F;color:#fff;border:0;border-radius:6px;padding:10px 16px;min-height:44px;cursor:pointer}
+.sheet{max-width:880px;margin:28px auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:clamp(22px,5vw,52px)}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-bottom:16px;border-bottom:2px solid #B8825F;margin-bottom:20px}
+.hd .b{display:flex;align-items:center;gap:14px}
+.hd img{width:60px;height:63px;object-fit:contain}
+.hd .nm{font-family:'Libre Baskerville',serif;font-weight:700;font-size:22px}
+.hd .sub{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--copper);font-weight:600}
+.hd .ct{text-align:right;font-size:14px;line-height:1.6}
+.lead h1{font-size:clamp(26px,4.5vw,34px);line-height:1.2;margin-bottom:8px}
+.lead p{color:var(--soft);max-width:62ch}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin:22px 0}
+.box{border-radius:10px;padding:18px 20px}.box.c{background:var(--cream)}.box.o{border:1.5px solid var(--line)}
+.box h2{font-size:18px;color:var(--brown);margin-bottom:8px}
+.box ul{padding-left:18px;font-size:15px}.box li{margin:3px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin:10px 0 22px}
+.steps .n{width:32px;height:32px;border-radius:50%;background:var(--copper);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+.steps b{display:block}.steps p{font-size:14px;color:var(--soft)}
+.band{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;background:var(--ink);color:#fff;border-radius:10px;padding:16px 18px;margin-bottom:20px}
+.band b{display:block;font-size:15px}.band span{font-size:13px;color:#E6D9CC}
+.small{font-size:14px;color:var(--soft)}
+.foot{margin-top:20px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.sec + .cb{margin-top:0}.cb + .frow{margin-top:10px}.sec{font-family:'Libre Baskerville',serif;font-size:15px;color:#fff;background:var(--brown);padding:6px 12px;border-radius:4px;margin:18px 0 10px}
+.frow{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+.frow label{display:flex;flex-direction:column;gap:2px;min-width:160px}
+.frow span{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+input[type=text]{border:0;border-bottom:1px solid #8C8178;font:15px Inter,sans-serif;padding:6px 2px;background:transparent;min-height:36px}
+input[type=text]:focus{outline:2px solid #B8825F;outline-offset:2px}
+.cbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:4px 14px}
+.cb{display:flex;align-self:start;align-items:center;gap:8px;font-size:14px;min-height:32px}
+.cb input{width:18px;height:18px;accent-color:var(--copper)}
+.faxto{text-align:right}.faxto b{font-size:26px;display:block}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:14px 0}
+.grid4 div{background:var(--cream);border-radius:8px;padding:12px;font-size:14px}
+.grid4 em{display:block;font-style:normal;font-weight:700;font-size:20px;color:var(--brown)}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:var(--ink);color:#fff;border-radius:10px;padding:16px 20px;margin-top:16px}
+.cta b{font-size:20px}
+@media print{
+  @page{size:letter;margin:0.35in}
+  body{background:#fff;font-size:11px;line-height:1.4}
+  .hd{padding-bottom:8px;margin-bottom:10px}.hd img{width:44px;height:46px}
+  .lead h1{font-size:21px}.box{padding:10px 14px}.box ul{font-size:11.5px}
+  .steps p,.small,.band span{font-size:11px}.band{padding:10px 14px;margin-bottom:10px}
+  .sec{margin:6px 0 4px;padding:2px 10px;font-size:12px}.frow{margin-bottom:2px;gap:10px}#fillnote{display:none}
+  .cb{min-height:20px;font-size:11.5px}.cb input{width:13px;height:13px}
+  .grid4{margin:8px 0}.grid4 div{padding:8px;font-size:11.5px}.cta{padding:10px 14px;margin-top:10px}.foot{margin-top:10px}
+  .box h2{font-size:14px;margin-bottom:4px}
+  .top{display:none}
+  .sheet{margin:0;border:0;border-radius:0;padding:0;max-width:none;break-after:page}
+  .sheet:last-of-type{break-after:auto}
+  .two,.steps{margin:12px 0}
+  input[type=text]{min-height:18px;padding:1px 2px;font-size:11px}.frow label{gap:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Kit pages"><div class="in">
+<a href="#one-pager">Physician one-pager</a><a href="#referral">Referral form</a><a href="#eligibility">Medicare eligibility</a><span class="sp"></span><button type="button" onclick="window.print()">Print the kit</button>
+</div></nav>
+
+<main>
+<section class="sheet" id="one-pager">
+<div class="hd"><div class="b"><img src="ha-logo.png" alt="HA Home Care logo"><div><div class="nm">HA Home Care</div><div class="sub">For physicians &amp; referring offices</div></div></div>
+<div class="ct"><div><b>Phone</b> <a href="tel:+18187451157">(818) 745-1157</a></div><div><b>Referral fax</b> (818) 806-6282</div><div><a href="mailto:office@ha-homecare.com">office@ha-homecare.com</a></div></div></div>
+<div class="lead"><h1>Skilled care at home, with your office kept in the loop.</h1>
+<p>ICU-trained nurses and licensed therapists who come to your patient, draw the labs, do the imaging and report back to you, so recovery happens at home instead of in the ER.</p></div>
+<div class="two">
+<div class="box c"><h2>Refer when your patient…</h2><ul><li>Is going home from a hospital, SNF or surgery</li><li>Has new or changed meds that need teaching or management</li><li>Has a wound, ostomy, drain or IV therapy</li><li>Has CHF, COPD or diabetes that needs close monitoring</li><li>Is falling, deconditioned or losing mobility</li><li>Needs labs or imaging but can’t easily get to them</li></ul></div>
+<div class="box o"><h2>What we bring to the home</h2><ul><li>Skilled nursing, including IV therapy and wound care</li><li>Physical, occupational and speech therapy</li><li>In-home blood work, urinalysis, mobile X-ray and ultrasound</li><li>Medication management and diabetes education</li><li>Medical social work and certified home health aides</li><li>Nurses on call 24/7</li></ul></div>
+</div>
+<h2 style="font-size:20px">Refer in three steps</h2>
+<div class="steps">
+<div><div class="n">1</div><b>Fax the referral form</b><p>Send it to (818) 806-6282 with the face sheet, recent notes and med list. Or just call us.</p></div>
+<div><div class="n">2</div><b>We handle the rest</b><p>We verify coverage, call the patient and schedule the first visit within [HOURS] hours.</p></div>
+<div><div class="n">3</div><b>You stay informed</b><p>Your office gets start-of-care confirmation, the plan of care to sign and updates on any change.</p></div>
+</div>
+<div class="band"><div><b>Medicare-certified</b><span>Covered visits billed directly</span></div><div><b>ACHC-accredited</b><span>Home health services</span></div><div><b>25+ years ICU</b><span>Critical care experience</span></div><div><b>Local</b><span>North Hollywood, serving the Valley</span></div></div>
+<div class="two small">
+<div><b>Coverage</b><br>Medicare: no copay for covered home health visits. Private pay with transparent billing. Other plans: [PLAN LIST].</div>
+<div><b>Your HA contact</b><br>Jon [LAST NAME] · [CELL] · [EMAIL]<br>Intake: [INTAKE NAME] · (818) 745-1157</div>
+</div>
+<div class="foot">5250 Lankershim Blvd, Ste [500/514], North Hollywood, CA 91601 · <a href="https://ha-homecare.com">HA-Homecare.com</a></div>
+</section>
+
+<section class="sheet" id="referral">
+<div class="hd"><div class="b"><img src="ha-logo.png" alt="HA Home Care logo"><div><h2 style="font-size:22px">Home Health Referral</h2><div class="small">HA Home Care · Medicare-certified · ACHC-accredited</div></div></div>
+<div class="faxto"><span class="sub" style="font-size:12px;color:var(--copper);font-weight:600;letter-spacing:.06em">FAX TO</span><b>(818) 806-6282</b><span class="small">Questions: (818) 745-1157</span></div></div>
+<p class="small" id="fillnote">Fill it in here and print, or print it blank and fill it by hand. Nothing you type is saved or sent.</p>
+<div class="sec">Referring practice</div>
+<div class="frow"><label style="flex:2"><span>Physician / practitioner</span><input type="text"></label><label style="flex:1"><span>NPI</span><input type="text"></label><label style="flex:1"><span>Date</span><input type="text"></label></div><div class="frow"><label style="flex:1"><span>Practice</span><input type="text"></label><label style="flex:1"><span>Phone</span><input type="text"></label><label style="flex:1"><span>Fax</span><input type="text"></label></div><div class="frow"><label style="flex:1"><span>Office contact</span><input type="text"></label><label style="flex:1"><span>Contact phone or email</span><input type="text"></label></div>
+<div class="sec">Patient</div>
+<div class="frow"><label style="flex:2"><span>Patient name</span><input type="text"></label><label style="flex:1"><span>Date of birth</span><input type="text"></label><label style="flex:1"><span>Phone</span><input type="text"></label></div><div class="frow"><label style="flex:3"><span>Address</span><input type="text"></label><label style="flex:1"><span>ZIP</span><input type="text"></label></div><div class="frow"><label style="flex:2"><span>Caregiver / emergency contact</span><input type="text"></label><label style="flex:1"><span>Caregiver phone</span><input type="text"></label><label style="flex:1"><span>Language</span><input type="text"></label></div>
+<div class="sec">Insurance</div>
+<div class="frow"><label style="flex:1"><span>Primary insurance</span><input type="text"></label><label style="flex:1"><span>Member ID</span><input type="text"></label><label style="flex:1"><span>Secondary insurance</span><input type="text"></label><label style="flex:1"><span>Member ID</span><input type="text"></label></div>
+<div class="sec">Clinical</div>
+<div class="frow"><label style="flex:2"><span>Primary diagnosis / ICD-10</span><input type="text"></label><label style="flex:1"><span>Recent hospital or SNF discharge date</span><input type="text"></label></div><div class="frow"><label style="flex:1"><span>Reason for referral</span><input type="text"></label></div>
+<p class="frow"><span style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase">Services requested</span></p>
+<div class="cbs"><label class="cb"><input type="checkbox"> Skilled nursing</label><label class="cb"><input type="checkbox"> Physical therapy</label><label class="cb"><input type="checkbox"> Occupational therapy</label><label class="cb"><input type="checkbox"> Speech therapy</label><label class="cb"><input type="checkbox"> Wound / ostomy care</label><label class="cb"><input type="checkbox"> IV therapy</label><label class="cb"><input type="checkbox"> Medication management</label><label class="cb"><input type="checkbox"> Diabetes teaching</label><label class="cb"><input type="checkbox"> Labs / blood draw</label><label class="cb"><input type="checkbox"> Mobile X-ray</label><label class="cb"><input type="checkbox"> Ultrasound</label><label class="cb"><input type="checkbox"> Medical social work</label><label class="cb"><input type="checkbox"> Home health aide</label><label class="cb"><input type="checkbox"> Evaluate and treat</label><label class="cb"><input type="checkbox"> Other: <input type="text" aria-label="Other service" style="min-height:24px;width:120px"></label></div>
+<div class="sec">Homebound status and face-to-face</div>
+<label class="cb"><input type="checkbox"> Leaving home requires a considerable and taxing effort</label><label class="cb"><input type="checkbox"> Needs a device, special transportation or another person to leave home, or leaving home is medically contraindicated</label>
+<div class="frow"><label style="flex:1"><span>Face-to-face encounter date</span><input type="text"></label><label style="flex:1"><span>Performed by</span><input type="text"></label><label style="flex:1"><span>Start of care requested by</span><input type="text"></label></div>
+<p class="small" style="margin-top:12px"><b>Please attach</b></p><div class="cbs" style="margin-bottom:10px"><label class="cb"><input type="checkbox"> Face sheet</label><label class="cb"><input type="checkbox"> Recent visit note</label><label class="cb"><input type="checkbox"> Medication list</label><label class="cb"><input type="checkbox"> Orders</label></div>
+<div class="frow"><label style="flex:2"><span>Practitioner signature</span><input type="text"></label><label style="flex:1"><span>Date</span><input type="text"></label></div>
+<div class="foot">Confidential: a completed form contains protected health information meant only for HA Home Care intake. If you received it in error, call (818) 745-1157 and destroy it.</div>
+</section>
+
+<section class="sheet" id="eligibility">
+<div class="hd"><div class="b"><img src="ha-logo.png" alt="HA Home Care logo"><div><h2 style="font-size:22px">Medicare Home Health: Eligibility at a Glance</h2><div class="small">A quick reference for referring offices from HA Home Care</div></div></div></div>
+<p>A patient qualifies for the Medicare home health benefit when <b>all four</b> are true. Missing paperwork on any one of them is the most common reason a referral stalls.</p>
+<div class="grid4"><div><em>1</em><b>Under your care</b> with a plan of care you establish and review</div><div><em>2</em><b>Needs skilled care:</b> intermittent nursing, PT or speech, or continuing OT</div><div><em>3</em><b>Homebound</b>, meeting both criteria below</div><div><em>4</em><b>Face-to-face encounter</b> documented in the window below</div></div>
+<div class="two">
+<div class="box o"><h2>Homebound: criterion one</h2><p class="small">Meets <b>one</b> of these:</p><ul><li>Needs a cane, walker, wheelchair, special transportation or another person’s help to leave home because of illness or injury</li><li>Leaving home is medically contraindicated</li></ul></div>
+<div class="box o"><h2>Homebound: criterion two</h2><p class="small">Meets <b>both</b> of these:</p><ul><li>There is a normal inability to leave home</li><li>Leaving home takes a considerable and taxing effort</li></ul></div>
+</div>
+<div class="box o"><h2>Absences that don’t break homebound status</h2><ul><li>Medical appointments, dialysis, outpatient therapy</li><li>Adult day care and religious services</li><li>Infrequent, short outings such as a haircut or a family event</li></ul></div>
+<div class="box c" style="margin-top:16px"><h2>Face-to-face encounter</h2><ul><li>Within <b>90 days before</b> or <b>30 days after</b> the start of home health care</li><li>Related to the primary reason the patient needs home health</li><li>By the certifying physician or an allowed practitioner (NP, PA, CNS); telehealth counts</li><li>Document the date of the encounter on the certification</li></ul></div>
+<div class="two">
+<div class="box o"><h2>What the note should show</h2><ul><li>Why the patient is homebound, in clinical terms</li><li>Which skilled service is needed and why</li><li>The diagnosis that drives the referral</li></ul></div>
+<div class="box o"><h2>Billing for your time</h2><ul><li><b>G0180</b> initial certification</li><li><b>G0179</b> recertification (every 60 days)</li><li><b>G0181</b> care plan oversight, 30+ minutes a month</li></ul></div>
+</div>
+<div class="cta"><span>Not sure a patient qualifies? Call us and we’ll help you work it out before you refer.</span><span style="text-align:right"><b><a href="tel:+18187451157" style="color:#fff;text-decoration:none">(818) 745-1157</a></b><br><span class="small" style="color:#E6D9CC">Referral fax (818) 806-6282</span></span></div>
+<div class="foot">Summary of CMS home health eligibility rules (42 CFR 424.22) for quick reference; confirm current requirements and codes with your biller. HA Home Care · Medicare-certified · ACHC-accredited · <a href="https://ha-homecare.com">HA-Homecare.com</a></div>
+</section>
+</main>
+</body>
+</html>
