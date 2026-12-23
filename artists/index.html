@@ -52,14 +52,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @media (max-width:760px){.bar nav a:not(.keep){display:none}}
 
 /* hero */
-.hero{display:grid;grid-template-columns:1.15fr .85fr;min-height:calc(100svh - 60px);background:var(--ink)}
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100svh - 60px);background:var(--ink)}
 .hero-txt{display:flex;flex-direction:column;justify-content:center;gap:20px;padding-block:60px}
-.hero h1{font-size:clamp(52px,8.4vw,128px)}
+.hero h1{font-size:clamp(52px,7vw,112px)}
 .hero h1 em{font-style:normal;color:var(--red)}
 .hero .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
-.hero-img{background:url(../images/artists/red-room.jpg) center/cover;min-height:380px;position:relative}
-.hero-img::after{content:"Coke Studio @ L.A. Live";position:absolute;left:16px;bottom:14px;font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;background:rgba(11,12,14,.7);padding:6px 10px}
-@media (max-width:860px){.hero{grid-template-columns:1fr}.hero-img{order:-1;min-height:46vh}}
+.hero-vid{align-self:center;aspect-ratio:16/9;background:#000 url(../images/artists/red-room.jpg) center/cover;min-width:0}
+.hero-vid iframe{display:block;width:100%;height:100%;border:0}
+@media (max-width:860px){.hero{grid-template-columns:1fr;min-height:0}.hero-vid{order:-1;width:100%}.hero-txt{padding-block:40px 60px}}
 
 section{padding-block:clamp(70px,10vw,120px)}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px;margin-bottom:40px}
@@ -108,6 +108,9 @@ section{padding-block:clamp(70px,10vw,120px)}
 @media (max-width:760px){.rooms{grid-template-columns:1fr 1fr}}
 
 /* steps */
+.head.how{margin-top:clamp(48px,6vw,72px);margin-bottom:28px;scroll-margin-top:90px}
+.head.how h3{font-size:clamp(36px,5vw,64px)}
+#rooms{scroll-margin-top:50px}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;counter-reset:s}
 .steps div{border-top:3px solid var(--red);padding-top:18px;min-width:0}
 .steps div::before{counter-increment:s;content:"0" counter(s);font-family:var(--display);font-weight:900;font-size:44px;color:var(--red);display:block;line-height:1;margin-bottom:8px}
@@ -138,7 +141,7 @@ footer p{margin:0;max-width:52em}
 <header class="bar gut">
   <a class="mark" href="../">BOOM<i>a</i>LA</a>
   <nav aria-label="Page">
-    <a href="#work">The work</a><a href="#rooms">The rooms</a><a href="#how">How it works</a><a class="keep" href="#apply">Apply</a><a class="keep" href="../">Main site</a>
+    <a href="#rooms">The rooms</a><a href="#how">How it works</a><a href="#work">The work</a><a class="keep" href="#apply">Apply</a><a class="keep" href="../">Main site</a>
   </nav>
 </header>
 
@@ -150,8 +153,29 @@ footer p{margin:0;max-width:52em}
     <p class="lede">Recording at Coke Studio @ L.A. Live? The studio time is free. Making it count is the job. I plan the session, shoot it like the moment it is, and help you leave with a look, a catalog of content and a plan for what comes after. Not at Coke? Same work, any room.</p>
     <div class="row"><a class="btn solid" href="#apply">Apply for a session</a><a class="btn" href="#work">See the work</a></div>
   </div>
-  <div class="hero-img" role="img" aria-label="The red room at Coke Studio, L.A. Live"></div>
+  <div class="hero-vid"><iframe src="https://drive.google.com/file/d/1eOVO2y1fCaAG6poHV53CWF2ahb6M7xWq/preview" title="Walkthrough of Coke Studio, L.A. Live" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
 </div>
+
+<section class="case gut" id="rooms" aria-labelledby="roomsTitle">
+  <div class="wrap">
+    <div class="head"><h2 id="roomsTitle">Six rooms.<br>One floor.</h2><p>Coke Studio @ L.A. Live gives you six very different looks without moving the van. I plan which songs go where before we walk in.</p></div>
+    <div class="rooms">
+      <figure><img src="../images/artists/room-soundstage.jpg" alt="Sound Stage One at Coke Studio with the big screen" loading="lazy"><figcaption>Sound Stage One</figcaption></figure>
+      <figure><img src="../images/artists/room-neon.jpg" alt="The Neon Room, a neon Coke Studio sign on a red wall" loading="lazy"><figcaption>Neon Room</figcaption></figure>
+      <figure><img src="../images/artists/room-center-stage.jpg" alt="Center Stage under the lighting ring" loading="lazy"><figcaption>Center Stage</figcaption></figure>
+      <figure><img src="../images/artists/room-live.jpg" alt="The Live Room with the wood-slat wall" loading="lazy"><figcaption>Live Room</figcaption></figure>
+      <figure><img src="../images/artists/room-record-wall.jpg" alt="The Record Wall, colored vinyl on a curved wall" loading="lazy"><figcaption>Record Wall</figcaption></figure>
+      <figure><img src="../images/artists/room-control.jpg" alt="The Control Room" loading="lazy"><figcaption>Control Room</figcaption></figure>
+    </div>
+    <div class="head how" id="how"><h3>How it works.</h3><p>Four steps. No mystery.</p></div>
+    <div class="steps">
+      <div><b>Talk</b><p>We go through the songs, where you are right now and what you actually need from the day.</p></div>
+      <div><b>Plan</b><p>Rooms, shot list, look and wardrobe, set before session day so nothing is wasted.</p></div>
+      <div><b>Shoot</b><p>One focused day. Multiple cameras, clean audio, and room for the moments nobody planned.</p></div>
+      <div><b>Deliver</b><p>The edits, the cuts and a simple posting plan so the content keeps working for weeks.</p></div>
+    </div>
+  </div>
+</section>
 
 <section class="gut" aria-labelledby="getTitle">
   <div class="wrap">
@@ -202,32 +226,6 @@ footer p{margin:0;max-width:52em}
         <div class="hand"><img src="../images/artists/l3-hand-logo.jpg" alt="L3 hand-drawn logo, the hand sign spelling The Eight" loading="lazy"></div>
         <div class="player" style="aspect-ratio:auto"><video controls playsinline preload="none" poster="../images/l3-booth.jpg" src="../videos/l3-bout-to-get-lit.mp4" aria-label="L3 studio day clip" style="aspect-ratio:3/4"></video></div>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="gut" id="rooms" aria-labelledby="roomsTitle">
-  <div class="wrap">
-    <div class="head"><h2 id="roomsTitle">Six rooms.<br>One floor.</h2><p>Coke Studio @ L.A. Live gives you six very different looks without moving the van. I plan which songs go where before we walk in.</p></div>
-    <div class="rooms">
-      <figure><img src="../images/artists/room-soundstage.jpg" alt="Sound Stage One at Coke Studio with the big screen" loading="lazy"><figcaption>Sound Stage One</figcaption></figure>
-      <figure><img src="../images/artists/room-neon.jpg" alt="The Neon Room, a neon Coke Studio sign on a red wall" loading="lazy"><figcaption>Neon Room</figcaption></figure>
-      <figure><img src="../images/artists/room-center-stage.jpg" alt="Center Stage under the lighting ring" loading="lazy"><figcaption>Center Stage</figcaption></figure>
-      <figure><img src="../images/artists/room-live.jpg" alt="The Live Room with the wood-slat wall" loading="lazy"><figcaption>Live Room</figcaption></figure>
-      <figure><img src="../images/artists/room-record-wall.jpg" alt="The Record Wall, colored vinyl on a curved wall" loading="lazy"><figcaption>Record Wall</figcaption></figure>
-      <figure><img src="../images/artists/room-control.jpg" alt="The Control Room" loading="lazy"><figcaption>Control Room</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section class="case gut" id="how" aria-labelledby="howTitle">
-  <div class="wrap">
-    <div class="head"><h2 id="howTitle">How it works.</h2><p>Four steps. No mystery.</p></div>
-    <div class="steps">
-      <div><b>Talk</b><p>We go through the songs, where you are right now and what you actually need from the day.</p></div>
-      <div><b>Plan</b><p>Rooms, shot list, look and wardrobe, set before session day so nothing is wasted.</p></div>
-      <div><b>Shoot</b><p>One focused day. Multiple cameras, clean audio, and room for the moments nobody planned.</p></div>
-      <div><b>Deliver</b><p>The edits, the cuts and a simple posting plan so the content keeps working for weeks.</p></div>
     </div>
   </div>
 </section>
