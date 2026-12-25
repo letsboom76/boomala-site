@@ -48,6 +48,53 @@ button{margin-top:20px;width:100%;font:inherit;font-weight:600;font-size:17px;pa
 .more{display:inline-block;margin-top:10px;color:var(--g);font-weight:600}
 footer{padding:26px 0 40px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 @media (max-width:800px){.grid{grid-template-columns:1fr}.who{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
+section.s{padding:clamp(40px,6vw,72px) 0;border-top:1px solid var(--line)}
+h2{font-family:Fraunces,Georgia,serif;font-weight:600;color:var(--g);font-size:clamp(26px,3.4vw,38px);line-height:1.12;margin-bottom:14px}
+h2 em{font-style:italic;font-weight:400;color:var(--b)}
+.intro{color:var(--soft);font-size:18px;max-width:40em;margin-bottom:26px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.cards>div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px}
+.cards b{display:block;font-family:Fraunces,Georgia,serif;font-size:19px;color:var(--g);font-weight:600;margin-bottom:6px;line-height:1.25}
+.cards p{color:var(--soft);font-size:15.5px}
+.num{background:var(--g);color:var(--c);border-radius:12px;padding:clamp(26px,5vw,48px);display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,44px);align-items:center}
+.num .big{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(52px,8vw,88px);line-height:1;color:#D8C08A}
+.num p{font-size:18px;color:#E9E3D3}
+.num p b{color:var(--c)}
+.ten{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 40px;counter-reset:t}
+.ten li{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.ten li:not(.grp){counter-increment:t}
+.ten li:before{content:counter(t,decimal-leading-zero);font-family:'DM Mono',monospace;font-size:14px;color:#7A6226;padding-top:3px}
+.ten b{display:block;color:var(--g);font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600;line-height:1.25;margin-bottom:3px}
+.ten span{color:var(--soft);font-size:15.5px}
+.ten .grp{grid-column:1/-1;display:block;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.14em;color:#7A6226;padding:22px 0 4px;border:0}
+.ten .grp:before{content:none}
+.agenda{list-style:none}
+.agenda li{display:grid;grid-template-columns:110px 1fr;gap:18px;padding:15px 0;border-bottom:1px solid var(--line)}
+.agenda .t{font-family:'DM Mono',monospace;font-size:13px;color:#7A6226;padding-top:3px}
+.agenda b{display:block;font-family:Fraunces,Georgia,serif;color:var(--g);font-size:19px;font-weight:600}
+.agenda span{color:var(--soft);font-size:15.5px}
+.bio{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:start}
+.bio .photo{width:180px;height:220px;border-radius:10px;border:1px dashed var(--b);background:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'DM Mono',monospace;font-size:11px;color:#7A6226;padding:10px}
+.bio ul{margin:14px 0 0 20px;color:var(--soft);font-size:16px}
+.bio li{margin:5px 0}
+.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;counter-reset:n}
+.next>div{counter-increment:n;background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px}
+.next>div:before{content:"Step " counter(n);display:block;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.12em;color:#7A6226;margin-bottom:6px;text-transform:uppercase}
+.next b{display:block;font-family:Fraunces,Georgia,serif;color:var(--g);font-size:19px;font-weight:600;margin-bottom:4px}
+.next p{color:var(--soft);font-size:15.5px}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{cursor:pointer;font-weight:600;color:var(--g);font-size:17px}
+.faq p{color:var(--soft);margin-top:8px;font-size:16px;max-width:46em}
+.close{background:var(--g);color:var(--c);border-radius:12px;padding:clamp(28px,5vw,52px);display:grid;grid-template-columns:1.4fr auto;gap:24px;align-items:center}
+.close h2{color:var(--c);margin-bottom:6px}
+.close h2 em{color:#D8C08A}
+.close p{color:#E9E3D3}
+.cta{display:inline-block;background:var(--c);color:var(--g);text-decoration:none;font-weight:600;padding:15px 24px;border-radius:6px;font-size:17px;white-space:nowrap}
+.sticky{display:none}
+@media (max-width:800px){.num,.bio,.close{grid-template-columns:1fr}.agenda li{grid-template-columns:1fr;gap:2px}
+.sticky{display:block;position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(243,238,227,.96);border-top:1px solid var(--line);z-index:5}
+.sticky a{display:block;text-align:center;background:var(--g);color:var(--c);text-decoration:none;font-weight:600;padding:13px;border-radius:6px}
+body{padding-bottom:76px}}
 </style>
 </head>
 <body>
@@ -91,16 +138,104 @@ footer{padding:26px 0 40px;border-top:1px solid var(--line);font-size:13px;color
   </form>
 </div></main>
 
-<section class="w who">
+
+<section class="s"><div class="w">
+  <div class="mono">Who it's for</div>
+  <h2>Built for dentists who've <em>outgrown the basics.</em></h2>
+  <p class="intro">If any of these sound like you, this evening was made for you.</p>
+  <div class="cards">
+    <div><b>You own a practice, or part of one</b><p>And you're not sure your structure, salary and retirement plan are set up to keep taxes as low as they could be.</p></div>
+    <div><b>You've built real assets</b><p>A home, maybe your office building, retirement accounts and equipment, and you'd like to know they're protected if something goes wrong.</p></div>
+    <div><b>Your advisors don't talk to each other</b><p>A CPA for taxes, an agent for insurance, a will from years ago. The expensive mistakes tend to live in the gaps between them.</p></div>
+  </div>
+</div></section>
+
+<section class="s"><div class="w">
+  <div class="num">
+    <div class="big">$46,000</div>
+    <p>That's what California's ordinary probate fees come to on a <b>$1 million estate</b>: $23,000 for the executor and $23,000 for the attorney, set by the Probate Code, before court costs. It's figured on the gross value of what you own, not your equity. <b>A properly funded trust is how families avoid it.</b></p>
+  </div>
+</div></section>
+
+<section class="s"><div class="w">
+  <div class="mono">What we'll cover</div>
+  <h2>The 10 strategies</h2>
+  <p class="intro">Each one comes with plain answers and real numbers, and time for your questions at the end.</p>
+  <ol class="ten">
+    <li class="grp">TAX PLANNING FOR THE PRACTICE</li>
+    <li><div><b>Your practice structure</b><span>How a professional corporation, and an S corporation election, can change what you pay, and how to set a reasonable salary.</span></div></li>
+    <li><div><b>Retirement plans that cut taxes now</b><span>401(k) profit-sharing and cash balance plans, and how much they can let you set aside.</span></div></li>
+    <li><div><b>Owning your building separately</b><span>Holding the real estate outside the practice and leasing it back.</span></div></li>
+    <li><div><b>Timing equipment purchases</b><span>When buying new equipment makes the biggest difference at tax time.</span></div></li>
+    <li><div><b>Family on the payroll</b><span>When hiring a spouse or child makes sense, and how to do it properly.</span></div></li>
+    <li class="grp">ASSET PROTECTION</li>
+    <li><div><b>Insurance as your first line of defense</b><span>The coverage gaps that leave practice owners exposed.</span></div></li>
+    <li><div><b>Separate entities for separate risks</b><span>Keeping real estate and equipment apart from the practice.</span></div></li>
+    <li><div><b>Your home and your retirement accounts</b><span>What California's homestead exemption and retirement account protections cover, and what they don't.</span></div></li>
+    <li class="grp">ESTATE AND SUCCESSION</li>
+    <li><div><b>A living trust that actually works</b><span>Why a trust keeps your family out of probate but won't shield you from a lawsuit, and how to make sure it's funded.</span></div></li>
+    <li><div><b>The day you can't practice</b><span>Powers of attorney, health care directives and buy-sell agreements for you and your partners.</span></div></li>
+  </ol>
+</div></section>
+
+<section class="s"><div class="w">
+  <div class="mono">The evening</div>
+  <h2>Sixty minutes, start to finish</h2>
+  <ul class="agenda">
+    <li><div class="t">5 MIN</div><div><b>Your biggest financial risks</b><span>Where dentists lose the most money, and why.</span></div></li>
+    <li><div class="t">20 MIN</div><div><b>Tax planning</b><span>Strategies 1 to 5.</span></div></li>
+    <li><div class="t">15 MIN</div><div><b>Asset protection</b><span>Strategies 6 to 8.</span></div></li>
+    <li><div class="t">10 MIN</div><div><b>Estate and succession planning</b><span>Strategies 9 and 10.</span></div></li>
+    <li><div class="t">10 MIN</div><div><b>Your questions</b><span>Bring the ones you've been meaning to ask.</span></div></li>
+  </ul>
+</div></section>
+
+<section class="s"><div class="w bio">
   <div class="photo">PHOTO OF CJ<br>from our shoot</div>
   <div>
     <div class="mono">Your presenter</div>
-    <h2>CJ Fiorelli, J.D.</h2>
-    <p>Estate planner, adjunct professor of law and IRS PTIN holder. For more than 35 years CJ has drafted trusts, wills and powers of attorney for families and business owners across Southern California.</p>
-    <a class="more" href="../seminar/">See the full agenda →</a>
+    <h2 style="margin-top:6px">CJ Fiorelli, J.D.</h2>
+    <p style="font-size:17px">CJ is an estate planner and the CEO of Beverly Hills Legal Services, LLC, with offices in Beverly Hills, Woodland Hills and Newport Beach. For more than 35 years he has drafted trusts, wills and powers of attorney for families and business owners, and he has taught law as an adjunct professor at Golden Gate University and San Francisco Law School.</p>
+    <ul>
+      <li>Estate planner and adjunct professor of law</li>
+      <li>IRS PTIN holder and CTEC Registered Tax Preparer (No. A258993)</li>
+      <li>Stanford-certified mediator</li>
+      <li>Keynote speaker on estate planning and asset protection, California Small Business Expo, 2026</li>
+      <li>Host of <i>The Tax Extinguisher</i> on YouTube</li>
+    </ul>
   </div>
-</section>
+</div></section>
 
+<section class="s"><div class="w">
+  <div class="mono">After you sign up</div>
+  <h2>What happens next</h2>
+  <div class="next">
+    <div><b>Your seat is confirmed</b><p>You'll get an email with the details right away, plus the probate one-pager.</p></div>
+    <div><b>A reminder before the evening</b><p>We'll send the address, or the webinar link, the day before.</p></div>
+    <div><b>You leave with a plan</b><p>Every attendee gets a free e-book, and the option of a private follow-up call. No pressure either way.</p></div>
+  </div>
+</div></section>
+
+<section class="s faq"><div class="w">
+  <div class="mono">Questions</div>
+  <h2>Good to know</h2>
+  <details><summary>Is it really free?</summary><p>Yes. There's no cost to attend and no obligation afterward.</p></details>
+  <details><summary>Will I be sold to?</summary><p>No. It's an educational evening. If you'd like to talk about your own situation afterward, you can book a private call, and if not, that's fine too.</p></details>
+  <details><summary>Can I bring my spouse, partner or office manager?</summary><p>Yes. Let us know when you sign up so we hold enough seats.</p></details>
+  <details><summary>Does it count toward CE?</summary><p>No. It's an educational evening, not a CE course.</p></details>
+  <details><summary>What if I can't make it in person?</summary><p>Choose the webinar when you sign up, or book a private call instead.</p></details>
+  <details><summary>Is this legal or tax advice?</summary><p>No. The seminar is general education. Advice depends on your situation and comes from a one-on-one conversation.</p></details>
+</div></section>
+
+<section class="s" style="border-top:0;padding-top:0"><div class="w">
+  <div class="close">
+    <div><h2>Seats are limited. <em>Save yours.</em></h2><p><span class="ph" style="color:var(--ink)">[Day], February [X], 2027 · [Time]</span> · <span class="ph" style="color:var(--ink)">[Location]</span> or webinar · Free</p></div>
+    <a class="cta" href="#rsvp">Save my seat</a>
+  </div>
+</div></section>
+
+
+<div class="sticky"><a href="#rsvp">Save my seat · it's free</a></div>
 <footer><div class="w">
   <p>Beverly Hills Legal Services, LLC · Offices in Beverly Hills, Woodland Hills and Newport Beach · (424) 249-0059</p>
   <p style="margin-top:6px">This seminar is educational and is not legal or tax advice.</p>
