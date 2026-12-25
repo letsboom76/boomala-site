@@ -67,7 +67,7 @@ h1,h2,.cover h1{font-family:'Bricolage Grotesque',sans-serif!important;font-weig
   </div>
 </div></div>
 <nav class="nav"><div class="wrap">
-  <a href="#working">What's working</a><a href="#score">Scorecard</a><a href="#doors">Three doors</a><a href="#findings">Findings</a><a href="#wins">Quick wins</a><a href="#copy">Sample copy</a><a href="#plan">90-day plan</a><a href="#podcast">The podcast</a><a href="#invest">Investment</a><a href="#next">Next step</a>
+  <a href="#working">What's working</a><a href="#score">Scorecard</a><a href="#doors">Three doors</a><a href="#findings">Findings</a><a href="#funnel">The plan</a><a href="#build">What we're building</a><a href="#wins">Quick wins</a><a href="#copy">Sample copy</a><a href="#plan">90-day plan</a><a href="#podcast">The podcast</a><a href="#invest">Investment</a><a href="#next">Next step</a>
 </div></nav>
 
 <main class="wrap">
@@ -132,8 +132,43 @@ h1,h2,.cover h1{font-family:'Bricolage Grotesque',sans-serif!important;font-weig
 .two li::before{content:"";position:absolute;left:2px;top:15px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
 </style>
 <section id="findings">
-  <h2>Four things are holding you back, and none of them needs an ad budget</h2>
+  <h2>Five things are holding you back, and none of them needs an ad budget</h2>
   <div id="findlist"></div>
+</section>
+
+<style>
+.bl{list-style:none;margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px clamp(16px,3vw,24px)}
+.bl li{display:flex;justify-content:space-between;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line);font-size:16px;color:var(--soft)}
+.bl li:last-child{border-bottom:0}
+.bl b{color:var(--ink);font-weight:600}
+.st{flex:none;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.06em;padding:4px 9px;border-radius:12px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.st.now{border-color:var(--gold);color:var(--gold)}
+</style>
+<section id="funnel">
+  <h2>The plan: a free seminar for dentists</h2>
+  <p class="lead">Your seminar outline, “10 Tax Planning and Asset Protection Strategies for Dentists,” is the strongest thing you have. We build everything around it, and invite dentists to a free session in early February.</p>
+  <ol class="steps">
+    <li><div><h3>Email 1: the trailer</h3><p>A three-minute video cut from your YouTube Shorts and seminar material, with the seminar invitation.</p></div></li>
+    <li><div><h3>Email 2: the probate one-pager</h3><p>The California probate fee table from your estate guide, as a single page. Real numbers from California law, about $46,000 in combined fees on a $1 million estate.</p></div></li>
+    <li><div><h3>Email 3: a real story</h3><p>The trust transfer that had to be undone for a 1031 exchange, plus a last call for seats.</p></div></li>
+    <li><div><h3>The seminar page</h3><p>The trailer, the seminar signup, your bio and your Calendly link, all in one place.</p></div></li>
+    <li><div><h3>The seminar itself</h3><p>Sixty minutes, filmed. Every attendee gets your dentist e-book, and the recording becomes podcast episodes and clips.</p></div></li>
+  </ol>
+  <p class="note">The first 150 invitations go to San Fernando Valley dentists. Every email carries the disclosures that match how you're licensed, and you approve every word before anything is sent.</p>
+</section>
+
+<section id="build">
+  <h2>What we're building</h2>
+  <p>Your materials are thorough, but they look like a lot of other firms. Before anything goes out, we give them a look that's yours, so every page, email and slide feels like you. This list stays updated as each piece is finished.</p>
+  <ul class="bl">
+    <li><span><b>Your brand</b> · one name, logo, colors and type</span><span class="st now">STARTING</span></li>
+    <li><span><b>Seminar trailer</b> · three minutes, from your own video</span><span class="st">NEXT</span></li>
+    <li><span><b>Seminar page</b> · signup, bio and booking</span><span class="st">NEXT</span></li>
+    <li><span><b>Three invitation emails</b> · written in your voice</span><span class="st">NEXT</span></li>
+    <li><span><b>Probate one-pager</b> · from your estate guide</span><span class="st">NEXT</span></li>
+    <li><span><b>E-books and decks restyled</b> · in your new brand</span><span class="st">LATER</span></li>
+    <li><span><b>Dentist seminar</b> · early February, filmed</span><span class="st">LATER</span></li>
+  </ul>
 </section>
 
 <style>
@@ -287,6 +322,7 @@ details.ep li.my{font-style:italic;color:var(--muted)}
     <li><a href="https://beverlyhillsestateplan.com/">beverlyhillsestateplan.com</a></li>
     <li>CJ's business card and booking page, <a href="https://calendly.com/bhlegal">calendly.com/bhlegal</a></li>
     <li>Your YouTube channel, <a href="https://www.youtube.com/@Thetaxextinguisher">The tax extinguisher</a></li>
+    <li>Your tax and estate planning e-books, four seminar decks, dentist seminar outline and event flyers</li>
     <li>Our conversation on December 10, 2026</li>
     <li>Estate planning directories for Woodland Hills, including <a href="https://www.avvo.com/estate-planning-lawyer/ca/woodland_hills.html">Avvo</a> and <a href="https://www.justia.com/lawyers/estate-planning-and-probate/california/woodland-hills">Justia</a></li>
   </ul>
@@ -298,6 +334,7 @@ details.ep li.my{font-style:italic;color:var(--muted)}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const good=[
   ["Already on camera","105 Shorts on YouTube since January 2024. Being comfortable on camera is the hardest part of a podcast, and you've already done it."],
+  ["A library already built","Two e-books on tax and estate planning, four seminar decks, a seminar outline for dentists and event flyers. Most firms start from nothing. You start with the content."],
   ["The rare bundle","Estate planning, asset protection, entities and tax advice under one roof. Most planners can only do one of those well."],
   ["Stories that teach","The $1 million house in probate. The trust transfer that had to be undone for a 1031 exchange. Real stories sell trust better than any ad."],
   ["A broadcaster's instinct","You've hosted a legal Q&A radio show. You already know how to make the law interesting to people who don't care about the law."],
@@ -337,7 +374,10 @@ const finds=[
    ["An @beverlyhillsestateplan.com email","One name, one firm and one website everywhere, YouTube included","About text rewritten without success-rate claims","One credential line used everywhere"]],
   ["Follow-up","Clients finish their plan and never hear from you again",
    ["Estate planning is mostly a one-time purchase","No newsletter or check-in after a plan is signed","No reason for past clients to send friends"],
-   ["A monthly email with one useful tip","A referral credit for past clients","A yearly reminder to review the plan"]]
+   ["A monthly email with one useful tip","A referral credit for past clients","A yearly reminder to review the plan"]],
+  ["Brand","The materials are strong, but they don't look like you yet",
+   ["Gold shields, palm trees and stock-photo families that many firms use","Two phone numbers, two office addresses and three business names across your materials","A flyer that shows other brands' storefronts"],
+   ["Your own logo, colors and type, built around you","Real photos of you in place of stock images","One name, one phone number and one address everywhere"]]
 ];
 document.getElementById("findlist").innerHTML=finds.map(([tag,h,seen,todo])=>`<div class="find"><div class="tag">${esc(tag)}</div><h3>${esc(h)}</h3><div class="two"><div><h4>What we saw</h4><ul>${seen.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div><h4>What would help</h4><ul>${todo.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div></div>`).join("");
 
@@ -367,13 +407,13 @@ document.getElementById("copylist").addEventListener("click",async e=>{
 });
 
 const phases=[
-  ["Weeks 1–4","Foundation",["Game-plan session and topic list","One name, logo and colors everywhere","YouTube channel renamed, LinkedIn rewritten","First filming session cut into 20 to 30 test clips","Three free guides for dentists, intake form into HubSpot"]],
+  ["Weeks 1–4","Foundation",["Game-plan session and licensing details confirmed","Your own logo, colors and type","YouTube and LinkedIn renamed and rewritten","Trailer and seminar page built","First 150 dentists invited to the February seminar"]],
   ["Weeks 5–8","Show what you know",["Weekly shoots for practice owners","Two clips a week on LinkedIn and YouTube","First monthly email to past clients","Referral credit launched"]],
   ["Weeks 9–12","Go after practice owners",["Real-story shoots: the 1031 exchange and more","Introductions to dentists through BOOMaLA's network","A small workshop for practice owners","Review which topics booked calls"]]
 ];
 document.getElementById("phaselist").innerHTML=phases.map(([w,t,items])=>`<div class="ph"><div class="w">${esc(w)}</div><h3>${esc(t)}</h3><ul>${items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
 
-const qs=["How do you want your credentials listed: J.D., attorney or Esq.?","Which work do you want more of: trusts, asset protection, entities or tax?","How many past clients could we reach out to for reviews and the monthly email?","Who has the login for the website and any Google profile?","What's in the e-book today, and can we update it?","Which name should lead: Beverly Hills Legal Services or The Tax Extinguisher?"];
+const qs=["How are you licensed, and how should we describe it in every email and on the seminar page?","Can you send the dentist e-book named in your seminar outline?","Which of the two estate planning seminar decks is the current one?","Which work do you want more of: trusts, asset protection, entities or tax?","How many past clients could we reach out to for reviews and the monthly email?","Who has the login for the website and any Google profile?","What's in the e-book today, and can we update it?","Which name should lead: Beverly Hills Legal Services or The Tax Extinguisher?"];
 document.getElementById("qlist").innerHTML=qs.map(q=>`<li>${esc(q)}</li>`).join("");
 }
 </script>
