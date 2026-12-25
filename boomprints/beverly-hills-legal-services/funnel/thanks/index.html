@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>You're in · CJ Fiorelli</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--g:#1F3B2D;--b:#B08A3E;--c:#F3EEE3;--ink:#2B2B2B;--soft:#5a5a52;--line:#d9d1bf}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Instrument Sans',system-ui,sans-serif;color:var(--ink);background:var(--c);font-size:17px;line-height:1.6}
+.w{max-width:1080px;margin:0 auto;padding:0 clamp(18px,4vw,36px)}
+.draft{background:#efe2bd;color:#5b4714;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.06em;text-align:center;padding:8px 12px}
+header{padding:20px 0;border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:14px}
+.n{font-family:Fraunces,Georgia,serif;font-size:24px;color:var(--g);line-height:1}
+.mono{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7A6226}
+.sub{font-size:12.5px;color:var(--soft);margin-top:2px}
+.hero{padding:clamp(34px,6vw,64px) 0}
+.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(24px,4vw,44px);align-items:start}
+h1{font-family:Fraunces,Georgia,serif;font-weight:600;color:var(--g);font-size:clamp(32px,4.8vw,52px);line-height:1.06;margin:10px 0 18px}
+h1 em{font-style:italic;font-weight:400;color:var(--b)}
+.video{position:relative;aspect-ratio:16/9;border-radius:10px;background:var(--g);overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:var(--c);text-align:center;padding:20px}
+.video .play{width:74px;height:74px;border-radius:50%;border:2px solid var(--b);display:flex;align-items:center;justify-content:center}
+.video .play:after{content:"";border-left:22px solid var(--c);border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+.video .lab{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.12em;color:#D8C08A}
+.video .t{font-family:Fraunces,Georgia,serif;font-size:20px}
+.pts{list-style:none;margin-top:22px}
+.pts li{padding:10px 0 10px 30px;border-top:1px solid var(--line);position:relative;font-size:16px}
+.pts li:before{content:"";position:absolute;left:4px;top:19px;width:10px;height:10px;border-radius:50%;background:var(--b)}
+form{background:#fff;border:1px solid var(--line);border-radius:10px;padding:26px}
+form .when{font-family:Fraunces,Georgia,serif;font-size:22px;color:var(--g);line-height:1.2;margin:6px 0 2px}
+form .meta{color:var(--soft);font-size:15px;margin-bottom:18px}
+label{display:block;font-size:13.5px;font-weight:600;margin:12px 0 5px}
+input,select{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:6px;background:#fbfaf6;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--b);outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{margin-top:20px;width:100%;font:inherit;font-weight:600;font-size:17px;padding:14px;border:0;border-radius:6px;background:var(--g);color:var(--c);cursor:pointer}
+.fine{font-size:12.5px;color:var(--soft);margin-top:12px}
+.ph{background:#efe2bd;border-radius:3px;padding:0 4px}
+.who{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;padding-top:clamp(30px,5vw,48px);padding-bottom:clamp(30px,5vw,48px);border-top:1px solid var(--line)}
+.who .photo{width:120px;height:140px;border-radius:8px;border:1px dashed var(--b);background:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'DM Mono',monospace;font-size:11px;color:#7A6226;padding:10px}
+.who h2{font-family:Fraunces,Georgia,serif;font-weight:600;color:var(--g);font-size:26px;line-height:1.2;margin:4px 0 6px}
+.who p{color:var(--soft);font-size:16px}
+.more{display:inline-block;margin-top:10px;color:var(--g);font-weight:600}
+footer{padding:26px 0 40px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
+@media (max-width:800px){.grid{grid-template-columns:1fr}.who{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
+.done{padding:clamp(40px,7vw,80px) 0}
+.done h1{max-width:16em}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:28px}
+.steps>div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px}
+.steps b{display:block;font-family:Fraunces,Georgia,serif;font-size:20px;color:var(--g);font-weight:600;margin:4px 0 6px}
+.steps p{color:var(--soft);font-size:15.5px;margin-bottom:14px}
+.btn{display:inline-block;background:var(--g);color:var(--c);text-decoration:none;font-weight:600;padding:11px 16px;border-radius:6px;font-size:15px}
+.btn.alt{background:transparent;color:var(--g);border:1px solid var(--g)}
+</style>
+</head>
+<body>
+<div class="draft">DRAFT FOR CJ'S REVIEW · This is the page dentists see right after they sign up</div>
+<header><div class="w">
+<svg width="44" height="44" viewBox="0 0 86 86" role="img" aria-label="CJ Fiorelli seal"><circle cx="43" cy="43" r="40" fill="none" stroke="#B08A3E" stroke-width="2"/><circle cx="43" cy="43" r="33" fill="#1F3B2D"/><text x="43" y="51" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="24" font-weight="600" fill="#F3EEE3">CJF</text></svg>
+<div><div class="n">CJ Fiorelli</div><div class="mono" style="margin-top:4px">Beverly Hills Legal Services</div><div class="sub">Beverly Hills · Woodland Hills · Newport Beach</div></div>
+</div></header>
+
+<main class="done"><div class="w">
+  <div class="mono">You're in</div>
+  <h1>Your seat is saved. <em>We'll see you in February.</em></h1>
+  <p style="color:var(--soft);font-size:19px;max-width:36em">Check your inbox for a confirmation with the details. Here are three things you can do now.</p>
+  <div class="steps">
+    <div><div class="mono">01</div><b>Add it to your calendar</b><p><span class="ph">[Day], February [X], 2027 · [Time]</span><br><span class="ph">[Location]</span> or webinar</p><a class="btn" href="#">Add to calendar</a></div>
+    <div><div class="mono">02</div><b>Read the probate one-pager</b><p>What probate really costs in California, and the three mistakes that send families to court anyway.</p><a class="btn" href="../../files/Fiorelli-Probate-One-Pager.pdf">Download the PDF</a></div>
+    <div><div class="mono">03</div><b>Can't wait until February?</b><p>Book a free, private 20-minute call with CJ about your practice and your family.</p><a class="btn alt" href="https://calendly.com/bhlegal">Book a call</a></div>
+  </div>
+</div></main>
+<footer><div class="w">
+  <p>Beverly Hills Legal Services, LLC · Offices in Beverly Hills, Woodland Hills and Newport Beach · (424) 249-0059</p>
+  <p style="margin-top:6px">This seminar is educational and is not legal or tax advice.</p>
+</div></footer>
+</body>
+</html>
