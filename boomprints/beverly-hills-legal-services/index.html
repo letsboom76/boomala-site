@@ -155,7 +155,7 @@ h1,h2,.cover h1{font-family:'Bricolage Grotesque',sans-serif!important;font-weig
     <li><div><h3>The seminar page</h3><p>The trailer, the seminar signup, your bio and your Calendly link, all in one place.</p></div></li>
     <li><div><h3>The seminar itself</h3><p>Sixty minutes, filmed. Every attendee gets your dentist e-book, and the recording becomes podcast episodes and clips.</p></div></li>
   </ol>
-  <p class="note">The first 150 invitations go to San Fernando Valley dentists. Every email carries the disclosures that match how you're licensed, and you approve every word before anything is sent.</p>
+  <p class="note">The first 150 invitations go to San Fernando Valley dentists. Every email introduces you the same way: estate planner, adjunct professor of law and IRS PTIN holder. You approve every word before anything is sent.</p>
 </section>
 
 <section id="build">
@@ -464,13 +464,13 @@ document.getElementById("copylist").addEventListener("click",async e=>{
 });
 
 const phases=[
-  ["Weeks 1–4","Foundation",["Game-plan session and licensing details confirmed","Your own logo, colors and type","YouTube and LinkedIn renamed and rewritten","Trailer and seminar page built","First 150 dentists invited to the February seminar"]],
+  ["Weeks 1–4","Foundation",["Game-plan session","Your own logo, colors and type","YouTube and LinkedIn renamed and rewritten","Trailer and seminar page built","First 150 dentists invited to the February seminar"]],
   ["Weeks 5–8","Show what you know",["Weekly shoots for practice owners","Two clips a week on LinkedIn and YouTube","First monthly email to past clients","Referral credit launched"]],
   ["Weeks 9–12","Go after practice owners",["Real-story shoots: the 1031 exchange and more","Introductions to dentists through BOOMaLA's network","A small workshop for practice owners","Review which topics booked calls"]]
 ];
 document.getElementById("phaselist").innerHTML=phases.map(([w,t,items])=>`<div class="ph"><div class="w">${esc(w)}</div><h3>${esc(t)}</h3><ul>${items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
 
-const qs=["How are you licensed, and how should we describe it in every email and on the seminar page?","Can you send the dentist e-book named in your seminar outline?","Which of the two estate planning seminar decks is the current one?","Which work do you want more of: trusts, asset protection, entities or tax?","How many past clients could we reach out to for reviews and the monthly email?","Who has the login for the website and any Google profile?","What's in the e-book today, and can we update it?","Which name should lead: Beverly Hills Legal Services or The Tax Extinguisher?"];
+const qs=["Can you send the dentist e-book named in your seminar outline?","Which of the two estate planning seminar decks is the current one?","Which work do you want more of: trusts, asset protection, entities or tax?","How many past clients could we reach out to for reviews and the monthly email?","Who has the login for the website and any Google profile?","What's in the e-book today, and can we update it?","Which name should lead: Beverly Hills Legal Services or The Tax Extinguisher?"];
 document.getElementById("qlist").innerHTML=qs.map(q=>`<li>${esc(q)}</li>`).join("");
 }
 </script>
