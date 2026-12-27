@@ -170,7 +170,7 @@ h1,h2,.cover h1{font-family:'Bricolage Grotesque',sans-serif!important;font-weig
     <li><span><b>Signup funnel</b> · signup page with video placeholder, plus thank-you page</span><span class="st now">READY TO REVIEW</span></li>
     <li><span><b>Holiday flyer</b> · your Bromley story in the new brand</span><span class="st now">READY TO REVIEW</span></li>
     <li><span><b>"Tomorrow" flyer</b> · rebuilt in the new brand</span><span class="st now">READY TO REVIEW</span></li>
-    <li><span><b>Sending email</b> · meetcjfiorelli.com, steps below</span><span class="st now">YOUR TURN</span></li>
+    <li><span><b>Sending email</b> · buy meetcjfiorelli.com and one mailbox, steps below</span><span class="st now">YOUR TURN</span></li>
     <li><span><b>E-books and decks restyled</b> · in your new brand</span><span class="st">LATER</span></li>
     <li><span><b>Dentist seminar</b> · early February, filmed</span><span class="st">LATER</span></li>
   </ul>
@@ -194,24 +194,44 @@ h1,h2,.cover h1{font-family:'Bricolage Grotesque',sans-serif!important;font-weig
 .todo h3{margin:4px 0 6px}
 .todo p{font-size:15.5px;margin:0 0 8px}
 .todo code{font-family:'DM Mono',monospace;font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:2px 6px;word-break:break-all}
-.todo .rec{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:8px 0}
-.todo .rec b{font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);font-weight:400}
-.todo a{color:var(--ink)}
+#setup .rec{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14.5px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin:10px 0;overflow-wrap:anywhere}
+#setup .rec b{font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);font-weight:400}
+#setup a{color:var(--ink)}
+#setup code{font-family:'DM Mono',monospace;font-size:13px;overflow-wrap:anywhere}
 </style>
 <section id="setup">
-  <h2>Your to-do this week: set up your sending email</h2>
-  <p>The dentist emails go out from a separate domain, <b>meetcjfiorelli.com</b>, so your main inbox, cj@beverlyhillsestateplan.com, is never put at risk. A new domain needs about two weeks of warm-up before it can send to a full list. Get these steps done this week and we're on track for invitations in late January. It takes about 30 minutes.</p>
+  <h2>Your to-do this week: a new email address for the dentist emails</h2>
+  <p>The dentist emails will go out from a separate address, <b>cj@meetcjfiorelli.com</b>, so your everyday inbox at cj@beverlyhillsestateplan.com is always protected. A new address needs about two weeks to "warm up" before it can email a full list, so the sooner it exists, the better.</p>
+  <p><b>Your part takes about 15 minutes, and it's just two purchases.</b> All the technical settings we'll do together on a short call. Take it one step at a time, and if anything on the screen doesn't match what's written here, stop and call or text me. You can't break anything.</p>
+
+  <h3 style="margin-top:26px">Part 1 · Buy the new web address (about 5 minutes)</h3>
   <ol class="todo">
-    <li><div><h3>Register the domains on GoDaddy</h3><p>Buy <b>meetcjfiorelli.com</b>, the one we send from. Also buy <b>cjfiorelli.com</b> to protect your name for a future website. Don't send email from that one.</p><p><a href="https://www.godaddy.com/domainsearch/find?domainToCheck=meetcjfiorelli.com">Register meetcjfiorelli.com</a> · <a href="https://www.godaddy.com/domainsearch/find?domainToCheck=cjfiorelli.com">Register cjfiorelli.com</a></p></div></li>
-    <li><div><h3>Add one mailbox: cj@meetcjfiorelli.com</h3><p>In GoDaddy, add a Microsoft 365 mailbox for meetcjfiorelli.com, using the same kind of plan as your main email. One mailbox is all we need.</p></div></li>
-    <li><div><h3>Turn on DKIM</h3><p>This signs your emails so inboxes trust them. Create the DKIM keys in the Microsoft 365 Defender portal, add the two CNAME records it gives you to the domain's DNS in GoDaddy, then switch DKIM on. GoDaddy's guide walks through each click: <a href="https://www.godaddy.com/help/create-and-add-dkim-records-to-my-microsoft-365-organization-41748">Enable DKIM for Microsoft 365</a>.</p></div></li>
-    <li><div><h3>Check SPF and add DMARC</h3><p>In GoDaddy, open DNS for meetcjfiorelli.com. There should already be a TXT record starting with <code>v=spf1</code> that includes <code>spf.protection.outlook.com</code>. If it's missing, tell me and I'll give you the exact line. Then add this record:</p>
-      <div class="rec"><b>TYPE</b><span>TXT</span><b>NAME</b><span><code>_dmarc</code></span><b>VALUE</b><span><code>v=DMARC1; p=none; rua=mailto:cj@beverlyhillsestateplan.com</code></span></div></div></li>
-    <li><div><h3>Point the domain at your website</h3><p>In GoDaddy, set up domain forwarding so meetcjfiorelli.com goes to beverlyhillsestateplan.com. Dentists who check where an email came from will land on your real site.</p></div></li>
-    <li><div><h3>Send two test emails</h3><p>From cj@meetcjfiorelli.com, send a short hello to jon@boomala.com and to any personal Gmail. I'll reply to confirm it landed in the inbox, not spam.</p></div></li>
-    <li><div><h3>Connect it with me on a quick call</h3><p>We'll spend 15 minutes together connecting the inbox to the warm-up tool, which builds the domain's reputation for about two weeks. Please don't text or email the password. We'll sign in together on the call.</p></div></li>
-    <li><div><h3>Then leave it alone</h3><p>During warm-up, don't send anything else from cj@meetcjfiorelli.com. Keep using cj@beverlyhillsestateplan.com for everything day to day.</p></div></li>
+    <li><div><h3>Open this link</h3><p>Tap or click: <a href="https://www.godaddy.com/domainsearch/find?domainToCheck=meetcjfiorelli.com">meetcjfiorelli.com on GoDaddy</a>. GoDaddy's website will open, and you should see <b>meetcjfiorelli.com</b> near the top with a price next to it.</p></div></li>
+    <li><div><h3>Add it to your cart</h3><p>Click the button next to meetcjfiorelli.com. It may say <b>"Add to Cart"</b> or <b>"Get It."</b> Then click <b>"Continue to Cart."</b></p></div></li>
+    <li><div><h3>Say no to the extras</h3><p>GoDaddy will offer extra things like a website builder or extra protection plans. You don't need them. Click <b>"No thanks,"</b> <b>"Skip"</b> or <b>"Continue"</b> each time. If it offers <b>free privacy protection</b>, keep that one.</p></div></li>
+    <li><div><h3>Choose 1 year</h3><p>In the cart, make sure the length says <b>1 year</b>.</p></div></li>
+    <li><div><h3>Sign in with your usual GoDaddy account</h3><p>Click <b>"I'm ready to pay"</b> (or <b>"Checkout"</b>). When it asks you to sign in, use the <b>same GoDaddy login you used for beverlyhillsestateplan.com</b>, so everything stays in one place.</p></div></li>
+    <li><div><h3>Pay and look for the email</h3><p>Finish paying. GoDaddy will email you a receipt within a few minutes. That's your sign Part 1 is done.</p></div></li>
+    <li><div><h3>Optional: protect your name too</h3><p>Repeat steps 1 to 6 with <a href="https://www.godaddy.com/domainsearch/find?domainToCheck=cjfiorelli.com">cjfiorelli.com</a>. We won't use it for email. It just keeps your name safe for a future website.</p></div></li>
   </ol>
+
+  <h3 style="margin-top:26px">Part 2 · Add one email mailbox (about 10 minutes)</h3>
+  <p><b>The easiest way is to let GoDaddy do it for you.</b> Call GoDaddy support at <b>1-480-366-3549</b>, open 24 hours a day, and read them this:</p>
+  <div class="rec" style="grid-template-columns:1fr"><span><i>"Hi, I just bought meetcjfiorelli.com. I already have Microsoft 365 email with you for beverlyhillsestateplan.com. Please add one more Microsoft 365 mailbox called <strong>cj@meetcjfiorelli.com</strong> on the same kind of plan."</i></span></div>
+  <ol class="todo">
+    <li><div><h3>Choose a password</h3><p>They'll ask you to make a password for the new mailbox. Write it on paper and keep it somewhere safe. <b>Don't text it or email it to anyone, including me.</b></p></div></li>
+    <li><div><h3>Check that it works</h3><p>Ask them to help you sign in once at <b>outlook.office.com</b> with cj@meetcjfiorelli.com and the new password. If you see an inbox, you're done.</p></div></li>
+    <li><div><h3>Text me "done"</h3><p>That's it. Send me a text and we'll book a 20-minute call.</p></div></li>
+  </ol>
+
+  <h3 style="margin-top:26px">Part 3 · Our call (about 20 minutes, together)</h3>
+  <p>You sign in, and I walk you through each click. We'll turn on the settings that tell Gmail and Outlook your emails are trustworthy, point the new address at your website, send two test emails, and connect it to the warm-up tool. After that, the only rule is: <b>don't send anything from cj@meetcjfiorelli.com yourself.</b> Keep using cj@beverlyhillsestateplan.com every day like normal.</p>
+  <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">For the call: the technical settings (you don't need to do these alone)</summary>
+    <div class="rec"><b>DKIM</b><span>Create keys in the Microsoft 365 Defender portal, then add the two CNAME records in GoDaddy DNS. <a href="https://www.godaddy.com/help/create-and-add-dkim-records-to-my-microsoft-365-organization-41748">GoDaddy's guide</a></span>
+    <b>SPF</b><span>TXT record should include <code>spf.protection.outlook.com</code></span>
+    <b>DMARC</b><span>TXT · name <code>_dmarc</code> · value <code>v=DMARC1; p=none; rua=mailto:cj@beverlyhillsestateplan.com</code></span>
+    <b>FORWARD</b><span>meetcjfiorelli.com → beverlyhillsestateplan.com</span></div>
+  </details>
 </section>
 
 <section id="review">
