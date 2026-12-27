@@ -68,7 +68,7 @@ h1,h2,.cover h1{font-family:'Bricolage Grotesque',sans-serif!important;font-weig
   </div>
 </div></div>
 <nav class="nav"><div class="wrap">
-  <a href="#working">What's working</a><a href="#score">Scorecard</a><a href="#doors">Three doors</a><a href="#findings">Findings</a><a href="#funnel">The plan</a><a href="#build">What we're building</a><a href="#review">Review &amp; download</a><a href="#brand">Brand concepts</a><a href="#wins">Quick wins</a><a href="#copy">Sample copy</a><a href="#plan">90-day plan</a><a href="#podcast">The podcast</a><a href="#invest">What's included</a><a href="#next">Next step</a>
+  <a href="#working">What's working</a><a href="#score">Scorecard</a><a href="#doors">Three doors</a><a href="#findings">Findings</a><a href="#funnel">The plan</a><a href="#build">What we're building</a><a href="#setup">Your to-do</a><a href="#review">Review &amp; download</a><a href="#brand">Brand concepts</a><a href="#wins">Quick wins</a><a href="#copy">Sample copy</a><a href="#plan">90-day plan</a><a href="#podcast">The podcast</a><a href="#invest">What's included</a><a href="#next">Next step</a>
 </div></nav>
 
 <main class="wrap">
@@ -170,6 +170,7 @@ h1,h2,.cover h1{font-family:'Bricolage Grotesque',sans-serif!important;font-weig
     <li><span><b>Signup funnel</b> · signup page with video placeholder, plus thank-you page</span><span class="st now">READY TO REVIEW</span></li>
     <li><span><b>Holiday flyer</b> · your Bromley story in the new brand</span><span class="st now">READY TO REVIEW</span></li>
     <li><span><b>"Tomorrow" flyer</b> · rebuilt in the new brand</span><span class="st now">READY TO REVIEW</span></li>
+    <li><span><b>Sending email</b> · meetcjfiorelli.com, steps below</span><span class="st now">YOUR TURN</span></li>
     <li><span><b>E-books and decks restyled</b> · in your new brand</span><span class="st">LATER</span></li>
     <li><span><b>Dentist seminar</b> · early February, filmed</span><span class="st">LATER</span></li>
   </ul>
@@ -185,6 +186,34 @@ h1,h2,.cover h1{font-family:'Bricolage Grotesque',sans-serif!important;font-weig
 .dl a.btn2{font-family:'DM Mono',monospace;font-size:13px;padding:8px 13px;border-radius:5px;border:1px solid var(--ink);color:var(--ink);text-decoration:none}
 .dl a.btn2.p{background:var(--ink);color:var(--bg)}
 </style>
+
+<style>
+.todo{list-style:none;counter-reset:s;margin-top:16px}
+.todo>li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.todo>li:before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:14px}
+.todo h3{margin:4px 0 6px}
+.todo p{font-size:15.5px;margin:0 0 8px}
+.todo code{font-family:'DM Mono',monospace;font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:2px 6px;word-break:break-all}
+.todo .rec{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:8px 0}
+.todo .rec b{font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);font-weight:400}
+.todo a{color:var(--ink)}
+</style>
+<section id="setup">
+  <h2>Your to-do this week: set up your sending email</h2>
+  <p>The dentist emails go out from a separate domain, <b>meetcjfiorelli.com</b>, so your main inbox, cj@beverlyhillsestateplan.com, is never put at risk. A new domain needs about two weeks of warm-up before it can send to a full list. Get these steps done this week and we're on track for invitations in late January. It takes about 30 minutes.</p>
+  <ol class="todo">
+    <li><div><h3>Register the domains on GoDaddy</h3><p>Buy <b>meetcjfiorelli.com</b>, the one we send from. Also buy <b>cjfiorelli.com</b> to protect your name for a future website. Don't send email from that one.</p><p><a href="https://www.godaddy.com/domainsearch/find?domainToCheck=meetcjfiorelli.com">Register meetcjfiorelli.com</a> · <a href="https://www.godaddy.com/domainsearch/find?domainToCheck=cjfiorelli.com">Register cjfiorelli.com</a></p></div></li>
+    <li><div><h3>Add one mailbox: cj@meetcjfiorelli.com</h3><p>In GoDaddy, add a Microsoft 365 mailbox for meetcjfiorelli.com, using the same kind of plan as your main email. One mailbox is all we need.</p></div></li>
+    <li><div><h3>Turn on DKIM</h3><p>This signs your emails so inboxes trust them. Create the DKIM keys in the Microsoft 365 Defender portal, add the two CNAME records it gives you to the domain's DNS in GoDaddy, then switch DKIM on. GoDaddy's guide walks through each click: <a href="https://www.godaddy.com/help/create-and-add-dkim-records-to-my-microsoft-365-organization-41748">Enable DKIM for Microsoft 365</a>.</p></div></li>
+    <li><div><h3>Check SPF and add DMARC</h3><p>In GoDaddy, open DNS for meetcjfiorelli.com. There should already be a TXT record starting with <code>v=spf1</code> that includes <code>spf.protection.outlook.com</code>. If it's missing, tell me and I'll give you the exact line. Then add this record:</p>
+      <div class="rec"><b>TYPE</b><span>TXT</span><b>NAME</b><span><code>_dmarc</code></span><b>VALUE</b><span><code>v=DMARC1; p=none; rua=mailto:cj@beverlyhillsestateplan.com</code></span></div></div></li>
+    <li><div><h3>Point the domain at your website</h3><p>In GoDaddy, set up domain forwarding so meetcjfiorelli.com goes to beverlyhillsestateplan.com. Dentists who check where an email came from will land on your real site.</p></div></li>
+    <li><div><h3>Send two test emails</h3><p>From cj@meetcjfiorelli.com, send a short hello to jon@boomala.com and to any personal Gmail. I'll reply to confirm it landed in the inbox, not spam.</p></div></li>
+    <li><div><h3>Connect it with me on a quick call</h3><p>We'll spend 15 minutes together connecting the inbox to the warm-up tool, which builds the domain's reputation for about two weeks. Please don't text or email the password. We'll sign in together on the call.</p></div></li>
+    <li><div><h3>Then leave it alone</h3><p>During warm-up, don't send anything else from cj@meetcjfiorelli.com. Keep using cj@beverlyhillsestateplan.com for everything day to day.</p></div></li>
+  </ol>
+</section>
+
 <section id="review">
   <h2>Review &amp; download</h2>
   <p>Everything is drafted in your new brand: your name first, Beverly Hills Legal Services underneath, and all three offices. Download each piece, mark it up and send me your notes. Anything highlighted, like the seminar date and room, gets filled in once we set them.</p>
