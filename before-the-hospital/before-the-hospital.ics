@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//BOOMaLA//Before the Hospital//EN
+BEGIN:VEVENT
+UID:before-the-hospital-20270117@boomala.com
+DTSTAMP:20270102T090000Z
+DTSTART:20270117T230000Z
+DTEND:20270118T013000Z
+SUMMARY:Before the Hospital, with Dr. Sylvia Morris
+LOCATION:Los Angeles (address sent when your seat is confirmed)
+DESCRIPTION:Doors 3:00 pm. Talk 4:00 pm sharp. The talk is being filmed.
+END:VEVENT
+END:VCALENDAR
